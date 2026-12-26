@@ -15,53 +15,53 @@ const PROBLEMS = [
   {
     number: '01',
     icon: Inbox,
-    badge: 'Missed Inquiries',
-    title: 'Enquiries Arrive at All Hours—and Go Cold Before Anyone Replies',
+    badge: 'Missed Enquiries',
+    title: 'Late Replies Lose Buyers',
     problem:
-      'Inquiries drop in on WhatsApp, Instagram DMs, calls, and forms while your team is with clients or after office hours. By the time someone gets around to typing a reply, the prospect has already messaged two competitors.',
+      'Enquiries arrive while you’re busy or closed. By the time you reply, the buyer has messaged two competitors.',
     impact:
-      'Indian buyers expect answers in minutes, not hours. Every delayed brochure or unreturned call wastes the marketing money you spent to attract that prospect in the first place.',
+      'Buyers expect replies in minutes. Late replies waste your marketing money.',
     solution:
-      'We set up an automated WhatsApp concierge that greets every lead within 30 seconds, shares your brochure or catalog, qualifies their budget, and alerts your sales team immediately.',
+      'A WhatsApp assistant greets leads within 30 seconds, sends your brochure, checks budget and alerts sales.',
     tag: 'Service: AI Systems & WhatsApp Automation',
   },
   {
     number: '02',
     icon: Globe2,
-    badge: 'Low Website Conversion',
-    title: 'A Slow Website That Acts Like a Digital Brochure Instead of a Sales Channel',
+    badge: 'Weak Website',
+    title: 'Visitors Leave Before They Contact You',
     problem:
-      'Most local business websites take 5+ seconds to load on mobile connections, show cluttered menus, and hide contact details behind long forms that nobody wants to fill out on a smartphone.',
+      'Slow loading, cluttered menus and contact details hidden behind long forms.',
     impact:
-      'Visitors leave in seconds. Prospective clients assume your business is inactive, choosing modern competitors whose contact links open instantly.',
+      'Visitors think you’re inactive and contact someone else.',
     solution:
-      'We build ultra-fast, mobile-first websites engineered for Indian buyers—clean layouts, clear service offerings, and 1-tap WhatsApp consultation triggers that prompt immediate action.',
+      'Fast, mobile-first websites with clear services and one-tap WhatsApp.',
     tag: 'Service: Custom Website Development',
   },
   {
     number: '03',
     icon: Clock,
     badge: 'Repetitive Typing',
-    title: 'Spending 2 to 4 Hours Every Day Typing the Exact Same Answers',
+    title: '2 to 4 Hours a Day on the Same Answers',
     problem:
-      'You and your team spend hours answering the exact same questions: "What are your charges?", "Send your catalog", "Where is your location?", "Are you open on weekends?"',
+      'Your team keeps answering: "What are your charges?", "Send your catalog", "Where is your location?", "Are you open on weekends?"',
     impact:
-      'Your highest-paid staff and founders waste productive hours acting like manual customer service desks instead of closing deals and delivering great work to paying clients.',
+      'Your best people answer messages when they could be closing deals.',
     solution:
-      'We build custom AI chat and voice agents trained specifically on your business information. They answer accurately in English, Hindi, or Hinglish, passing only qualified buyers to your team.',
+      'AI chat and voice agents trained on your business. They reply in English, Hindi or Hinglish and pass on qualified buyers.',
     tag: 'Service: AI Agents & Voice Systems',
   },
   {
     number: '04',
     icon: Layers,
     badge: 'Scattered Records',
-    title: 'Customer Details Scattered Across Personal WhatsApps, Diaries & Excel Sheets',
+    title: 'Customer Details Are Everywhere',
     problem:
-      'Customer numbers live on staff personal phones, follow-ups are scribbled on paper, and payment receipts are tracked in separate sheets. Nobody knows who followed up with whom.',
+      'Numbers on staff phones, notes on paper, payments in sheets. Nobody knows who followed up.',
     impact:
-      'Hot leads get forgotten, customer history vanishes when an employee leaves, and you have zero visibility into which marketing channels actually make money.',
+      'Leads get forgotten. Staff leave with customer history. You can’t see which marketing pays.',
     solution:
-      'We link your website, WhatsApp, and CRM (Zoho, Google Sheets, or custom portals) into one automatic pipeline that logs every enquiry and sets timely follow-up reminders.',
+      'Your website, WhatsApp and CRM (Zoho, Google Sheets or custom) connected. Enquiries are saved and reminders set.',
     tag: 'Service: Business Process Automation',
   },
 ];
@@ -77,8 +77,9 @@ export default function ProblemsWeSolveSection() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16 md:mb-20">
           <div className="mb-2 sm:mb-3">
             <ShinyText
-              text="REAL CHALLENGES • PRACTICAL SOLUTIONS"
+              text="LOST LEADS • LOST TIME"
               speed={3.5}
+              variant="dark"
               className="font-body font-semibold uppercase tracking-widest text-[11px] sm:text-sm text-emerald-800"
             />
           </div>
@@ -89,7 +90,7 @@ export default function ProblemsWeSolveSection() {
             Problems We Solve
           </h2>
           <p className="font-body text-[#0B3215]/75 text-xs sm:text-base md:text-lg mt-2.5 sm:mt-4 leading-relaxed">
-            You don’t need another complicated dashboard or a flashy tech gimmick. You need practical, working systems that stop enquiries from slipping away and cut out hours of repetitive manual work.
+            We help you reply fast and keep every enquiry in one place.
           </p>
         </div>
 
@@ -134,7 +135,7 @@ export default function ProblemsWeSolveSection() {
                     {/* Problem Description */}
                     <div className="mb-2.5 sm:mb-4">
                       <p className="font-body text-[#0B3215]/80 text-xs sm:text-sm leading-relaxed">
-                        <strong className="text-[#0B3215] font-semibold">The everyday reality:</strong>{' '}
+                        <strong className="text-[#0B3215] font-semibold">What happens:</strong>{' '}
                         {item.problem}
                       </p>
                     </div>
@@ -172,11 +173,11 @@ export default function ProblemsWeSolveSection() {
         {/* Section Bottom Transition Card */}
         <div className="p-4 sm:p-7 rounded-2xl bg-[#0B3215] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6">
           <div>
-            <h4 className="font-heading font-bold text-base sm:text-xl uppercase tracking-tight">
+            <h3 className="font-heading font-bold text-base sm:text-xl uppercase tracking-tight">
               Tired of losing enquiries and wasting hours on repetitive tasks?
-            </h4>
+            </h3>
             <p className="font-body text-white/70 text-xs sm:text-sm mt-1">
-              See how our two core services fix these bottlenecks with clear scope, tested delivery, and zero fluff.
+              See the two services that fix these problems.
             </p>
           </div>
           <a

@@ -3,11 +3,14 @@ import FadeIn from '../components/FadeIn';
 import ShinyText from '../components/ShinyText';
 import Magnet from '../components/Magnet';
 import SpotlightCard from '../components/ui/spotlight-card';
-import { Mail, MessageSquare, PhoneCall, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Mail, MessageSquare, PhoneCall, CheckCircle2, ArrowRight, AlertCircle } from 'lucide-react';
 import { SITE_CONFIG, getWhatsAppUrl } from '../data/siteConfig';
+import { validateLeadForm, buildLeadWhatsAppUrl } from '../lib/leadForm';
 
 export default function CTASection() {
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -19,7 +22,28 @@ export default function CTASection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMessage(null);
+
+    const input = {
+      name: formData.name,
+      businessName: formData.company,
+      email: formData.email,
+      phone: formData.phone,
+      serviceNeeded: formData.interest,
+      message: formData.message,
+      sourceLabel: 'Homepage CTA' as const,
+    };
+
+    const { valid, error } = validateLeadForm(input);
+    if (!valid) {
+      setErrorMessage(error);
+      return;
+    }
+
+    const url = buildLeadWhatsAppUrl(input);
+    setWhatsappUrl(url);
     setFormSubmitted(true);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -35,8 +59,9 @@ export default function CTASection() {
             <div>
               <div className="mb-2 sm:mb-3">
                 <ShinyText
-                  text="READY TO STOP LOSING INQUIRIES?"
+                  text="READY TO STOP LOSING ENQUIRIES?"
                   speed={3.5}
+                  variant="dark"
                   className="font-body font-semibold uppercase tracking-widest text-[11px] sm:text-sm text-emerald-800"
                 />
               </div>
@@ -49,7 +74,7 @@ export default function CTASection() {
               </h2>
 
               <p className="font-body text-[#0B3215]/80 text-xs sm:text-base md:text-lg leading-relaxed mb-4 sm:mb-8 max-w-xl">
-                Tell us what is costing your business the most time or money right now. We’ll look at your enquiry flow and show you a practical next step—with zero pressure.
+                Tell us your biggest problem. We’ll suggest a next step.
               </p>
             </div>
 
@@ -58,37 +83,37 @@ export default function CTASection() {
               <div className="flex items-start gap-2.5 sm:gap-3">
                 <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700 shrink-0 mt-0.5" />
                 <span className="font-body font-medium text-xs sm:text-base text-[#0B3215]">
-                  Detailed technical architecture &amp; scope before any commitment
+                  Plan and scope before you commit
                 </span>
               </div>
               <div className="flex items-start gap-2.5 sm:gap-3">
                 <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700 shrink-0 mt-0.5" />
                 <span className="font-body font-medium text-xs sm:text-base text-[#0B3215]">
-                  Milestone-based delivery: verify working functionality before final payment
+                  Test before final payment
                 </span>
               </div>
               <div className="flex items-start gap-2.5 sm:gap-3">
                 <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700 shrink-0 mt-0.5" />
                 <span className="font-body font-medium text-xs sm:text-base text-[#0B3215]">
-                  Comprehensive team handover, staff training, and video walkthroughs
+                  Training and video walkthroughs
                 </span>
               </div>
             </div>
 
             {/* Direct Instant Channels */}
             <div>
-              <p className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#0B3215]/60 font-semibold mb-2 sm:mb-3">
-                Prefer immediate communication?
+              <p className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#0B3215]/75 font-semibold mb-2 sm:mb-3">
+                Talk now?
               </p>
               <div className="flex flex-wrap gap-2 sm:gap-3 items-center">
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-heading font-semibold uppercase tracking-wider text-white bg-emerald-700 hover:bg-emerald-600 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full transition-all duration-300 shadow-md active:scale-95"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-heading font-semibold uppercase tracking-wider text-white bg-emerald-700 hover:bg-emerald-800 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full transition-all duration-300 shadow-md active:scale-95"
                 >
                   <MessageSquare className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-200" />
-                  <span>WhatsApp Discovery Desk</span>
+                  <span>Chat on WhatsApp</span>
                 </a>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
@@ -115,41 +140,72 @@ export default function CTASection() {
                       ✓
                     </div>
                     <h3 className="font-heading font-bold text-xl sm:text-2xl uppercase mb-1.5 sm:mb-2">
-                      Discovery Request Received
+                      WhatsApp Handoff Ready
                     </h3>
-                    <p className="font-body text-white/80 text-xs sm:text-base max-w-sm mx-auto leading-relaxed">
-                      Thank you! Our systems architect will review your details and contact you within 24 hours with an actionable roadmap.
+                    <p className="font-body text-white/80 text-xs sm:text-base max-w-sm mx-auto leading-relaxed mb-5">
+                      Your inquiry summary has been prepared for our WhatsApp Discovery Desk. If WhatsApp did not open automatically, use the button below.
                     </p>
-                    <button
-                      onClick={() => setFormSubmitted(false)}
-                      className="mt-4 sm:mt-6 text-xs uppercase tracking-widest text-emerald-300 hover:text-white underline font-mono"
-                    >
-                      Send another message
-                    </button>
+                    <div className="flex flex-col items-center gap-3">
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-heading font-semibold text-xs uppercase tracking-wider transition-colors shadow-lg"
+                      >
+                        <MessageSquare className="w-4 h-4 text-emerald-200" />
+                        <span>Open WhatsApp Now</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormSubmitted(false);
+                          setWhatsappUrl('');
+                          setErrorMessage(null);
+                        }}
+                        className="text-xs uppercase tracking-widest text-emerald-300 hover:text-white underline font-mono"
+                      >
+                        Send another inquiry
+                      </button>
+                    </div>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+                  <form onSubmit={handleSubmit} noValidate className="space-y-3 sm:space-y-4">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
                         <PhoneCall className="w-4 h-4 text-emerald-400" />
                         <h3 className="font-heading font-bold text-lg sm:text-2xl uppercase tracking-tight">
-                          Book a Discovery Call
+                          Book a Free Call
                         </h3>
                       </div>
-                      <p className="text-white/60 font-body text-xs sm:text-sm">
-                        Tell us about your requirements. No spam. Direct engineer consultation.
+                      <p className="text-white/70 font-body text-xs sm:text-sm">
+                        Talk directly to an engineer. No spam.
                       </p>
                     </div>
+
+                    {errorMessage && (
+                      <div
+                        role="alert"
+                        className="p-3 rounded-xl bg-red-500/20 border border-red-500/40 text-red-200 text-xs flex items-center gap-2"
+                      >
+                        <AlertCircle className="w-4 h-4 shrink-0 text-red-300" />
+                        <span>{errorMessage}</span>
+                      </div>
+                    )}
 
                     {/* Name & Email */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                       <div>
-                        <label className="block text-[11px] sm:text-xs uppercase font-mono font-semibold tracking-wider text-white/70 mb-1">
+                        <label
+                          htmlFor="cta-name"
+                          className="block text-[11px] sm:text-xs uppercase font-mono font-semibold tracking-wider text-white/70 mb-1"
+                        >
                           Your Name *
                         </label>
                         <input
+                          id="cta-name"
                           type="text"
                           required
+                          aria-required="true"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="e.g. Vikram Mehta"
@@ -158,12 +214,15 @@ export default function CTASection() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] sm:text-xs uppercase font-mono font-semibold tracking-wider text-white/70 mb-1">
-                          Work Email *
+                        <label
+                          htmlFor="cta-email"
+                          className="block text-[11px] sm:text-xs uppercase font-mono font-semibold tracking-wider text-white/70 mb-1"
+                        >
+                          Work Email
                         </label>
                         <input
+                          id="cta-email"
                           type="email"
-                          required
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="vikram@company.in"
@@ -175,12 +234,17 @@ export default function CTASection() {
                     {/* Phone & Company */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                       <div>
-                        <label className="block text-[11px] sm:text-xs uppercase font-mono font-semibold tracking-wider text-white/70 mb-1">
+                        <label
+                          htmlFor="cta-phone"
+                          className="block text-[11px] sm:text-xs uppercase font-mono font-semibold tracking-wider text-white/70 mb-1"
+                        >
                           Phone / WhatsApp *
                         </label>
                         <input
+                          id="cta-phone"
                           type="tel"
                           required
+                          aria-required="true"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="+91 98765 43210"
@@ -189,10 +253,14 @@ export default function CTASection() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] sm:text-xs uppercase font-mono font-semibold tracking-wider text-white/70 mb-1">
+                        <label
+                          htmlFor="cta-company"
+                          className="block text-[11px] sm:text-xs uppercase font-mono font-semibold tracking-wider text-white/70 mb-1"
+                        >
                           Company / Brand Name
                         </label>
                         <input
+                          id="cta-company"
                           type="text"
                           value={formData.company}
                           onChange={(e) => setFormData({ ...formData, company: e.target.value })}
@@ -204,10 +272,15 @@ export default function CTASection() {
 
                     {/* Service Required */}
                     <div>
-                      <label className="block text-[11px] sm:text-xs uppercase font-mono font-semibold tracking-wider text-white/70 mb-1">
+                      <label
+                        htmlFor="cta-interest"
+                        className="block text-[11px] sm:text-xs uppercase font-mono font-semibold tracking-wider text-white/70 mb-1"
+                      >
                         Primary Interest *
                       </label>
                       <select
+                        id="cta-interest"
+                        aria-required="true"
                         value={formData.interest}
                         onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
                         className="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[#07240f] border border-white/20 text-white focus:outline-none focus:border-emerald-400 transition-colors text-sm"
@@ -221,14 +294,18 @@ export default function CTASection() {
 
                     {/* Message / Bottlenecks */}
                     <div>
-                      <label className="block text-[11px] sm:text-xs uppercase font-mono font-semibold tracking-wider text-white/70 mb-1">
+                      <label
+                        htmlFor="cta-message"
+                        className="block text-[11px] sm:text-xs uppercase font-mono font-semibold tracking-wider text-white/70 mb-1"
+                      >
                         What would you like to improve?
                       </label>
                       <textarea
+                        id="cta-message"
                         rows={3}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        placeholder="Briefly describe your current website or enquiry bottlenecks..."
+                        placeholder="Your website or enquiry problem..."
                         className="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-emerald-400 transition-colors text-sm resize-none"
                       />
                     </div>
@@ -239,13 +316,13 @@ export default function CTASection() {
                         type="submit"
                         className="w-full py-3.5 sm:py-4 rounded-full bg-white text-[#0B3215] font-body font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-neutral-100 transition-all duration-300 shadow-xl active:scale-[0.99] flex items-center justify-center gap-2"
                       >
-                        <span>Book a Discovery Call</span>
+                        <span>Book a Free Call</span>
                         <ArrowRight className="w-4 h-4 text-[#0B3215]" />
                       </button>
                     </Magnet>
 
-                    <p className="text-center text-white/50 text-[10px] sm:text-[11px] font-mono">
-                      Confidential • No spam • Architect consultation within 24 hours
+                    <p className="text-center text-white/70 text-[10px] sm:text-[11px] font-mono">
+                      Confidential • No spam • Consultation within 24 hours
                     </p>
                   </form>
                 )}

@@ -1,63 +1,154 @@
-import { useEffect } from 'react';
+import { createContext, useContext, useEffect } from 'react';
 import { SITE_CONFIG } from '../data/siteConfig';
 
-interface SEOProps {
+export interface SEOHeadData {
+  title: string;
+  description: string;
+  canonicalUrl?: string;
+  ogImageUrl: string;
+  noindex: boolean;
+  breadcrumbs: Array<{ name: string; url: string }>;
+}
+
+export interface SEOProps {
   title?: string;
   description?: string;
   canonicalPath?: string;
-  ogImage?: string;
+  ogImage?: string; // default: '/og-image.png'
+  noindex?: boolean; // default: false
+  breadcrumbs?: Array<{ name: string; path: string }>;
+}
+
+export const SEOContext = createContext<((data: SEOHeadData) => void) | null>(null);
+
+function upsertMeta(selectorAttr: 'name' | 'property', key: string, content: string) {
+  let el = document.querySelector(`meta[${selectorAttr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(selectorAttr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
 }
 
 export default function SEO({
   title,
   description,
-  canonicalPath = '',
-  ogImage = '/logo-green-bg.png',
+  canonicalPath,
+  ogImage = '/og-image.png',
+  noindex = false,
+  breadcrumbs,
 }: SEOProps) {
+  const collectHead = useContext(SEOContext);
+
   const fullTitle = title
     ? `${title} | ${SITE_CONFIG.name}`
     : `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`;
   const metaDescription = description || SITE_CONFIG.mission;
-  const canonicalUrl = `${SITE_CONFIG.domain}${canonicalPath}`;
+  const resolvedNoindex = Boolean(noindex);
+
+  const hasValidCanonical = !resolvedNoindex && canonicalPath !== undefined && canonicalPath !== '/404';
+  const normalizedPath =
+    canonicalPath === '' ? '/' : canonicalPath;
+  const canonicalUrl = hasValidCanonical && normalizedPath !== undefined
+    ? `${SITE_CONFIG.domain}${normalizedPath}`
+    : undefined;
+
+  const ogImageUrl = ogImage.startsWith('http')
+    ? ogImage
+    : `${SITE_CONFIG.domain}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
+
+  let resolvedBreadcrumbs: Array<{ name: string; url: string }>;
+  if (resolvedNoindex) {
+    resolvedBreadcrumbs = [];
+  } else if (breadcrumbs && breadcrumbs.length > 0) {
+    resolvedBreadcrumbs = breadcrumbs.map((b) => ({
+      name: b.name,
+      url: `${SITE_CONFIG.domain}${b.path}`,
+    }));
+  } else if (normalizedPath === '/' || normalizedPath === undefined) {
+    resolvedBreadcrumbs = [{ name: 'Home', url: `${SITE_CONFIG.domain}/` }];
+  } else if (normalizedPath.startsWith('/work/')) {
+    resolvedBreadcrumbs = [
+      { name: 'Home', url: `${SITE_CONFIG.domain}/` },
+      { name: 'Work', url: `${SITE_CONFIG.domain}/work` },
+      { name: title || 'Case Study', url: canonicalUrl || `${SITE_CONFIG.domain}${normalizedPath}` },
+    ];
+  } else {
+    resolvedBreadcrumbs = [
+      { name: 'Home', url: `${SITE_CONFIG.domain}/` },
+      { name: title || SITE_CONFIG.name, url: canonicalUrl || `${SITE_CONFIG.domain}${normalizedPath}` },
+    ];
+  }
+
+  if (collectHead) {
+    collectHead({
+      title: fullTitle,
+      description: metaDescription,
+      canonicalUrl,
+      ogImageUrl,
+      noindex: resolvedNoindex,
+      breadcrumbs: resolvedBreadcrumbs,
+    });
+  }
 
   useEffect(() => {
-    // Set document title
     document.title = fullTitle;
 
-    // Update meta description
-    let metaDescEl = document.querySelector('meta[name="description"]');
-    if (!metaDescEl) {
-      metaDescEl = document.createElement('meta');
-      metaDescEl.setAttribute('name', 'description');
-      document.head.appendChild(metaDescEl);
-    }
-    metaDescEl.setAttribute('content', metaDescription);
+    upsertMeta('name', 'description', metaDescription);
+    upsertMeta('name', 'robots', resolvedNoindex ? 'noindex, nofollow' : 'index, follow');
 
-    // Update canonical link
-    let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonicalEl) {
-      canonicalEl = document.createElement('link');
-      canonicalEl.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalEl);
-    }
-    canonicalEl.setAttribute('href', canonicalUrl);
-
-    // Update Open Graph tags
-    const updateOgTag = (property: string, content: string) => {
-      let ogEl = document.querySelector(`meta[property="${property}"]`);
-      if (!ogEl) {
-        ogEl = document.createElement('meta');
-        ogEl.setAttribute('property', property);
-        document.head.appendChild(ogEl);
+    const canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (canonicalUrl) {
+      if (canonicalEl) {
+        canonicalEl.setAttribute('href', canonicalUrl);
+      } else {
+        const link = document.createElement('link');
+        link.setAttribute('rel', 'canonical');
+        link.setAttribute('href', canonicalUrl);
+        document.head.appendChild(link);
       }
-      ogEl.setAttribute('content', content);
-    };
+    } else if (canonicalEl) {
+      canonicalEl.remove();
+    }
 
-    updateOgTag('og:title', fullTitle);
-    updateOgTag('og:description', metaDescription);
-    updateOgTag('og:url', canonicalUrl);
-    updateOgTag('og:image', `${SITE_CONFIG.domain}${ogImage}`);
-  }, [fullTitle, metaDescription, canonicalUrl, ogImage]);
+    upsertMeta('property', 'og:title', fullTitle);
+    upsertMeta('property', 'og:description', metaDescription);
+    upsertMeta('property', 'og:url', canonicalUrl || SITE_CONFIG.domain);
+    upsertMeta('property', 'og:image', ogImageUrl);
+
+    upsertMeta('name', 'twitter:title', fullTitle);
+    upsertMeta('name', 'twitter:description', metaDescription);
+    upsertMeta('name', 'twitter:image', ogImageUrl);
+
+    const sdEl = document.getElementById('structured-data');
+    if (sdEl && sdEl.textContent) {
+      try {
+        const parsed = JSON.parse(sdEl.textContent);
+        if (Array.isArray(parsed['@graph'])) {
+          const filtered = parsed['@graph'].filter(
+            (node: Record<string, unknown>) => node['@type'] !== 'BreadcrumbList'
+          );
+          if (resolvedBreadcrumbs.length > 0) {
+            filtered.push({
+              '@type': 'BreadcrumbList',
+              '@id': `${SITE_CONFIG.domain}/#breadcrumb`,
+              itemListElement: resolvedBreadcrumbs.map((b, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: b.name,
+                item: b.url,
+              })),
+            });
+          }
+          parsed['@graph'] = filtered;
+          sdEl.textContent = JSON.stringify(parsed);
+        }
+      } catch {
+        // Ignore malformed JSON-LD in DOM
+      }
+    }
+  }, [fullTitle, metaDescription, canonicalUrl, ogImageUrl, resolvedNoindex, resolvedBreadcrumbs]);
 
   return null;
 }

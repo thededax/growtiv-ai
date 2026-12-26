@@ -1,10 +1,7 @@
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 
 export default function HeroSection() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       id="home"
@@ -13,8 +10,11 @@ export default function HeroSection() {
       {/* ── 1. Cinematic Cyborg Background ─────────────────────────── */}
       <div className="absolute inset-0 w-full h-full pointer-events-none select-none">
         <img
-          src="/hero-bg.png"
+          src="/hero-bg.webp"
           alt="GrowtivAI Cinematic Cyborg & Mountain Landscape"
+          width={1672}
+          height={941}
+          {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
           className="w-full h-full object-cover object-[85%_8%] sm:object-[82%_25%] lg:object-[86%_center]"
           loading="eager"
           decoding="async"
@@ -33,12 +33,7 @@ export default function HeroSection() {
 
       {/* ── 2. Editorial Content (Left-Aligned Rule of Thirds) ────── */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex flex-col justify-end sm:justify-center min-h-[90dvh] sm:min-h-[100dvh] pt-24 pb-8 sm:py-32">
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-xl lg:max-w-2xl"
-        >
+        <div className="max-w-xl lg:max-w-2xl">
           {/* Subtle Service-Category Eyebrow */}
           <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-white/5 border border-white/10 text-emerald-400 text-[10px] sm:text-xs font-mono uppercase tracking-[0.14em] sm:tracking-[0.16em] mb-2.5 sm:mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -77,11 +72,11 @@ export default function HeroSection() {
           </div>
 
           {/* Restrained Scroll Cue (Aligned with content) */}
-          <div className="mt-4 sm:mt-10 flex items-center gap-2 text-white/45 text-[10px] sm:text-[11px] font-mono tracking-widest uppercase">
+          <div className="mt-4 sm:mt-10 flex items-center gap-2 text-white/70 text-[10px] sm:text-[11px] font-mono tracking-widest uppercase">
             <ArrowDown className="w-3.5 h-3.5 animate-bounce text-emerald-400" />
             <span>Scroll to explore</span>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

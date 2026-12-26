@@ -33,12 +33,12 @@ const USE_CASES: UseCase[] = [
     icon: Building2,
     tagline: 'Brokers, Developers & Luxury Rentals',
     commonProblem:
-      'High-intent buyers enquire late at night or on weekends after seeing an ad. Waiting hours for a brochure causes leads to drop off and message rival developers.',
+      'Buyers enquire at night. A late brochure sends them to another developer.',
     practicalSolution:
-      'Fast, mobile-first property showcase pages with an instant WhatsApp brochure bot that verifies buyer budget, BHK preference, and site visit availability.',
+      'Property pages plus a WhatsApp bot that sends brochures and asks budget, BHK and visit timing.',
     operationalBenefit:
-      'Brochures delivered in 30 seconds 24/7. Your sales reps receive pre-qualified buyer profiles instead of cold, unverified phone numbers.',
-    deliverables: ['Mobile Property Showcase', 'Instant WhatsApp Brochure Bot', 'CRM & Sheets Auto-Sync'],
+      'Brochures in 30 seconds, 24/7. Sales gets budget and preferences.',
+    deliverables: ['Mobile Property Pages', 'Instant WhatsApp Brochure Bot', 'CRM & Sheets Auto-Sync'],
   },
   {
     id: 'coaching',
@@ -109,8 +109,9 @@ export default function BusinessUseCasesSection() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
           <div className="mb-2 sm:mb-3">
             <ShinyText
-              text="PRACTICAL INDUSTRY WORKFLOWS"
+              text="BY INDUSTRY"
               speed={3.5}
+              variant="dark"
               className="font-body font-semibold uppercase tracking-widest text-[11px] sm:text-sm text-emerald-800"
             />
           </div>
@@ -121,7 +122,7 @@ export default function BusinessUseCasesSection() {
             Business Use Cases
           </h2>
           <p className="font-body text-[#0B3215]/75 text-xs sm:text-base md:text-lg mt-2.5 sm:mt-4 leading-relaxed">
-            See how custom websites and AI systems solve real everyday bottlenecks across Indian businesses.
+            What we set up for your business.
           </p>
         </div>
 
@@ -171,14 +172,14 @@ export default function BusinessUseCasesSection() {
                       {activeCase.tagline}
                     </span>
                     <h3 className="font-heading font-bold text-lg sm:text-2xl md:text-3xl uppercase tracking-tight text-[#0B3215]">
-                      {activeCase.industry} Systems Architecture
+                      {activeCase.id === 'real-estate' ? 'Real Estate Setup' : `${activeCase.industry} Systems Architecture`}
                     </h3>
                   </div>
                 </div>
 
                 <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-600/20 text-[11px] sm:text-xs font-mono text-emerald-900 font-semibold self-start lg:self-auto">
                   <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
-                  <span>Customized to Your Exact Workflow</span>
+                  <span>Built for Your Workflow</span>
                 </div>
               </div>
 
@@ -189,7 +190,7 @@ export default function BusinessUseCasesSection() {
                   <div>
                     <div className="flex items-center gap-2 text-amber-900 font-heading font-bold uppercase text-[11px] sm:text-xs tracking-wider mb-2 sm:mb-3">
                       <AlertCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-700" />
-                      <span>Common Business Bottleneck</span>
+                      <span>The Problem</span>
                     </div>
                     <p className="font-body text-xs sm:text-sm text-[#0B3215]/85 leading-relaxed">
                       {activeCase.commonProblem}
@@ -202,7 +203,7 @@ export default function BusinessUseCasesSection() {
                   <div>
                     <div className="flex items-center gap-2 text-emerald-900 font-heading font-bold uppercase text-[11px] sm:text-xs tracking-wider mb-2 sm:mb-3">
                       <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700" />
-                      <span>Practical GrowtivAI Solution</span>
+                      <span>Our Fix</span>
                     </div>
                     <p className="font-body text-xs sm:text-sm text-[#0B3215]/85 leading-relaxed">
                       {activeCase.practicalSolution}
@@ -215,7 +216,7 @@ export default function BusinessUseCasesSection() {
                   <div>
                     <div className="flex items-center gap-2 text-[#0B3215] font-heading font-bold uppercase text-[11px] sm:text-xs tracking-wider mb-2 sm:mb-3">
                       <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700" />
-                      <span>Expected Operational Benefit</span>
+                      <span>What You Get</span>
                     </div>
                     <p className="font-body text-xs sm:text-sm text-[#0B3215]/85 leading-relaxed">
                       {activeCase.operationalBenefit}
@@ -228,7 +229,7 @@ export default function BusinessUseCasesSection() {
               <div className="pt-4 sm:pt-6 border-t border-[#0B3215]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   <span className="text-[11px] sm:text-xs font-mono font-semibold uppercase text-[#0B3215]/70 mr-1 sm:mr-2">
-                    Included Components:
+                    Includes:
                   </span>
                   {activeCase.deliverables.map((del) => (
                     <span
@@ -255,8 +256,8 @@ export default function BusinessUseCasesSection() {
 
         {/* Note on Tailored Requirements */}
         <div className="mt-6 sm:mt-10 text-center">
-          <p className="font-body text-xs sm:text-sm text-[#0B3215]/65 max-w-2xl mx-auto leading-relaxed">
-            * Don’t see your exact industry? We engineer systems around your real sales and enquiry workflow, not rigid templates. Every business gets a tailored setup.
+          <p className="font-body text-xs sm:text-sm text-[#0B3215]/75 max-w-2xl mx-auto leading-relaxed">
+            * Other industry? We build around how you sell.
           </p>
         </div>
       </div>

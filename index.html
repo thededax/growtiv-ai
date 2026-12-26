@@ -6,16 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta -->
-    <title>GrowtivAI — AI Growth &amp; Automation Partner for Indian Businesses</title>
-    <meta name="description" content="GrowtivAI builds fast custom websites and practical AI systems that help Indian businesses stop losing inquiries, answer customers 24/7, and eliminate repetitive work." />
+    <title>Websites &amp; AI Automation | GrowtivAI</title>
+    <meta name="description" content="GrowtivAI builds fast custom websites and practical WhatsApp &amp; voice AI systems for Indian businesses. Turn visitors into enquiries 24/7." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://growtivai.vercel.app/" />
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="GrowtivAI — AI Growth &amp; Automation Partner" />
-    <meta property="og:description" content="Fast custom websites and practical AI systems built for Indian businesses. Clear scope, tested delivery, and working results." />
-    <meta property="og:image" content="/logo-green-bg.png" />
-    <meta property="og:url" content="https://growtivai.com" />
+    <meta property="og:title" content="Websites &amp; AI Automation | GrowtivAI" />
+    <meta property="og:description" content="GrowtivAI builds fast custom websites and practical WhatsApp &amp; voice AI systems for Indian businesses. Turn visitors into enquiries 24/7." />
+    <meta property="og:image" content="https://growtivai.vercel.app/og-image.png" />
+    <meta property="og:url" content="https://growtivai.vercel.app/" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Websites &amp; AI Automation | GrowtivAI" />
+    <meta name="twitter:description" content="GrowtivAI builds fast custom websites and practical WhatsApp &amp; voice AI systems for Indian businesses. Turn visitors into enquiries 24/7." />
+    <meta name="twitter:image" content="https://growtivai.vercel.app/og-image.png" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,32 +29,98 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="/hero-bg.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="/hero-bg.webp" fetchpriority="high" />
 
     <!-- Structured Data -->
-    <script type="application/ld+json">
+    <script type="application/ld+json" id="structured-data">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "GrowtivAI",
-      "description": "AI Growth & Automation Partner for Indian Businesses",
-      "url": "https://growtivai.com",
-      "logo": "https://growtivai.com/logo-green-bg.png",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "sales",
-        "telephone": "+91-9279483979",
-        "email": "growtivai@gmail.com",
-        "availableLanguage": ["English", "Hindi"]
-      },
-      "sameAs": [
-        "https://www.instagram.com/growtivai?dlrf=NTl5amNhZWZwNXk1"
-      ],
-      "areaServed": {
-        "@type": "Country",
-        "name": "India"
-      },
-      "serviceType": ["AI Systems", "Business Automation", "Website Development", "Enquiry Handling"]
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://growtivai.vercel.app/#organization",
+          "name": "GrowtivAI",
+          "description": "AI Growth & Automation Partner for Indian Businesses",
+          "url": "https://growtivai.vercel.app",
+          "logo": "https://growtivai.vercel.app/logo-green-bg.png",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "telephone": "+91-9279483979",
+            "email": "growtivai@gmail.com",
+            "availableLanguage": ["English", "Hindi"]
+          },
+          "sameAs": [
+            "https://www.instagram.com/growtivai"
+          ],
+          "areaServed": {
+            "@type": "Country",
+            "name": "India"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://growtivai.vercel.app/#website",
+          "url": "https://growtivai.vercel.app/",
+          "name": "GrowtivAI",
+          "publisher": {
+            "@id": "https://growtivai.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://growtivai.vercel.app/#services",
+          "name": "Custom Websites, Software & AI Systems",
+          "provider": {
+            "@id": "https://growtivai.vercel.app/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "India"
+          },
+          "serviceType": [
+            "Custom Website Development",
+            "Custom Business Software",
+            "AI WhatsApp Agents",
+            "AI Voice Agents",
+            "Business Process Automation"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "GrowtivAI Core Growth Pillars",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Custom Website & Business Software",
+                  "description": "High-converting custom websites, booking portals, and internal management dashboards tailored for Indian businesses."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "AI Systems & Workflow Automation",
+                  "description": "24/7 WhatsApp and voice AI agents, CRM sync, and automated enquiry handling built with clear scope and handover."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://growtivai.vercel.app/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://growtivai.vercel.app/"
+            }
+          ]
+        }
+      ]
     }
     </script>
   </head>

@@ -7,7 +7,8 @@ import {
   ArrowUpRight, 
   CheckCircle2, 
   ExternalLink,
-  Layers
+  Layers,
+  Dumbbell
 } from 'lucide-react';
 import { PROJECTS, ProjectCategory } from '../data/projects';
 import SEO from '../components/SEO';
@@ -16,20 +17,33 @@ type FilterCategory = 'all' | ProjectCategory;
 
 const FILTER_TABS: { id: FilterCategory; label: string; icon?: React.ComponentType<{ className?: string }> }[] = [
   { id: 'all', label: 'All Projects', icon: Layers },
+  { id: 'fitness-wellness', label: 'Gym & Fitness', icon: Dumbbell },
   { id: 'salons-wellness', label: 'Salons & Luxury', icon: Sparkles },
   { id: 'cafes-dining', label: 'Cafes & Dining', icon: Globe },
 ];
 
+const VALID_FILTER_CATEGORIES: FilterCategory[] = [
+  'all',
+  'fitness-wellness',
+  'salons-wellness',
+  'cafes-dining',
+];
+
+function normalizeFilter(val: string | null): FilterCategory {
+  if (val && VALID_FILTER_CATEGORIES.includes(val as FilterCategory)) {
+    return val as FilterCategory;
+  }
+  return 'all';
+}
+
 export default function WorkPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialCategory = (searchParams.get('category') as FilterCategory) || 'all';
-  const [activeFilter, setActiveFilter] = useState<FilterCategory>(initialCategory);
+  const [activeFilter, setActiveFilter] = useState<FilterCategory>(() =>
+    normalizeFilter(searchParams.get('category'))
+  );
 
   useEffect(() => {
-    const categoryParam = searchParams.get('category') as FilterCategory | null;
-    if (categoryParam && ['all', 'salons-wellness', 'cafes-dining'].includes(categoryParam)) {
-      setActiveFilter(categoryParam);
-    }
+    setActiveFilter(normalizeFilter(searchParams.get('category')));
   }, [searchParams]);
 
   const handleFilterChange = (filter: FilterCategory) => {
@@ -49,8 +63,8 @@ export default function WorkPage() {
   return (
     <>
       <SEO
-        title="Our Work — Real Client Websites & Digital Systems"
-        description="Explore GrowtivAI's live client projects including Urbanity Hair Atelier, 90ml Drunkyard Cafe, and Desi Chulha Restaurant."
+        title="Client Work: Websites & Digital Systems"
+        description="Explore live client projects built by GrowtivAI: Elite Fitness & Zumba, Urbanity Hair Atelier, 90ml Drunkyard Cafe, and Desi Chulha."
         canonicalPath="/work"
       />
 
@@ -96,13 +110,13 @@ export default function WorkPage() {
         </div>
 
         {/* Portfolio Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
               <motion.article
                 key={project.slug}
                 layout
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.35 }}
@@ -113,6 +127,8 @@ export default function WorkPage() {
                   <img
                     src={project.images.hero}
                     alt={project.title}
+                    width={project.heroDimensions.width}
+                    height={project.heroDimensions.height}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -159,6 +175,7 @@ export default function WorkPage() {
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`Live Link: ${project.title}`}
                       className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-[#07240f] border border-emerald-500/30 font-heading font-bold text-xs uppercase tracking-wider transition-all duration-200 active:scale-95 shadow-md"
                     >
                       <span>Live Link</span>
@@ -167,6 +184,7 @@ export default function WorkPage() {
 
                     <Link
                       to={`/work/${project.slug}`}
+                      aria-label={`Case Study: ${project.title}`}
                       className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold uppercase tracking-wider text-white/70 hover:text-white transition-colors"
                     >
                       <span>Case Study</span>
@@ -181,9 +199,9 @@ export default function WorkPage() {
 
         {/* Discovery Call Bottom Banner */}
         <div className="mt-12 sm:mt-20 p-5 sm:p-10 rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/15 text-center max-w-3xl mx-auto">
-          <h3 className="font-heading font-bold text-xl sm:text-3xl uppercase tracking-tight text-white mb-2 sm:mb-3">
+          <h2 className="font-heading font-bold text-xl sm:text-3xl uppercase tracking-tight text-white mb-2 sm:mb-3">
             Need a Solution Built for Your Specific Workflow?
-          </h3>
+          </h2>
           <p className="font-body text-white/75 text-xs sm:text-base leading-relaxed mb-5 sm:mb-6">
             We build custom websites and digital platforms tailored directly around how your business attracts, qualifies, and serves customers.
           </p>

@@ -11,8 +11,8 @@ export default function FooterSection() {
   return (
     <AnimatedFooter
       headingLines={['GROWTIVAI']}
-      leftImage="/animated-footer/hand-left.jpg"
-      rightImage="/animated-footer/hand-right.jpg"
+      leftImage="/animated-footer/hand-left.webp"
+      rightImage="/animated-footer/hand-right.webp"
       background="#07240f"
       textColor="#ffffff"
       charColor="#1a6332"
@@ -31,6 +31,8 @@ export default function FooterSection() {
               <img
                 src="/logo-mark-white.png"
                 alt="GrowtivAI"
+                width={36}
+                height={29}
                 className="w-8 h-8 sm:w-9 sm:h-9 object-contain drop-shadow-[0_0_10px_rgba(34,197,94,0.4)]"
               />
               <span className="font-heading font-bold text-xl sm:text-2xl uppercase tracking-wider text-white">
@@ -38,7 +40,7 @@ export default function FooterSection() {
               </span>
             </Link>
             <p className="font-body text-white/70 text-xs sm:text-sm leading-relaxed mb-3">
-              AI Growth &amp; Automation Partner for Indian businesses. We build custom websites, software, and practical AI systems that fix real bottlenecks and drive revenue.
+              AI Growth &amp; Automation Partner for Indian businesses. Websites, software and AI that catch enquiries and save time.
             </p>
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-emerald-400">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
@@ -49,7 +51,7 @@ export default function FooterSection() {
           {/* Quick Navigation & Connect */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-8 md:gap-12 w-full md:w-auto">
             <div>
-              <p className="font-heading font-semibold text-xs uppercase tracking-widest text-white/40 mb-3">
+              <p className="font-heading font-semibold text-xs uppercase tracking-widest text-white/70 mb-3">
                 Navigation
               </p>
               <ul className="space-y-2 text-xs sm:text-sm font-body">
@@ -82,7 +84,7 @@ export default function FooterSection() {
             </div>
 
             <div>
-              <p className="font-heading font-semibold text-xs uppercase tracking-widest text-white/40 mb-3">
+              <p className="font-heading font-semibold text-xs uppercase tracking-widest text-white/70 mb-3">
                 Core Solutions
               </p>
               <ul className="space-y-2 text-xs sm:text-sm font-body text-white/75">
@@ -115,7 +117,7 @@ export default function FooterSection() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <p className="font-heading font-semibold text-xs uppercase tracking-widest text-white/40 mb-3">
+              <p className="font-heading font-semibold text-xs uppercase tracking-widest text-white/70 mb-3">
                 Direct Contact
               </p>
               <ul className="space-y-2 text-xs sm:text-sm font-body">
@@ -131,50 +133,56 @@ export default function FooterSection() {
                   <a
                     href={getWhatsAppUrl()}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="text-white/75 hover:text-white transition-colors flex items-center gap-1.5"
                   >
                     <span>WhatsApp Desk</span>
-                    <span className="text-[10px] text-emerald-400">● 24/7</span>
+                    <span className="text-[10px] text-emerald-400">• {SITE_CONFIG.supportHours}</span>
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={SITE_CONFIG.socials.instagram}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-white/75 hover:text-white transition-colors"
-                  >
-                    Instagram
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={SITE_CONFIG.socials.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-white/75 hover:text-white transition-colors"
-                  >
-                    LinkedIn
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={SITE_CONFIG.socials.twitter}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-white/75 hover:text-white transition-colors"
-                  >
-                    X / Twitter
-                  </a>
-                </li>
+                {SITE_CONFIG.socials.instagram && (
+                  <li>
+                    <a
+                      href={SITE_CONFIG.socials.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/75 hover:text-white transition-colors"
+                    >
+                      Instagram
+                    </a>
+                  </li>
+                )}
+                {SITE_CONFIG.socials.linkedin && (
+                  <li>
+                    <a
+                      href={SITE_CONFIG.socials.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/75 hover:text-white transition-colors"
+                    >
+                      LinkedIn
+                    </a>
+                  </li>
+                )}
+                {SITE_CONFIG.socials.twitter && (
+                  <li>
+                    <a
+                      href={SITE_CONFIG.socials.twitter}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/75 hover:text-white transition-colors"
+                    >
+                      X / Twitter
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
           </div>
         </div>
 
         {/* Sub-bar */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] sm:text-xs font-body text-white/50">
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] sm:text-xs font-body text-white/70">
           <p>© {new Date().getFullYear()} GrowtivAI. All rights reserved. Based in India.</p>
           <div className="flex items-center gap-6">
             <span className="hidden md:inline">Hover across the ASCII hands below</span>

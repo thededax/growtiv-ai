@@ -18,8 +18,8 @@ export default function HomePage() {
   return (
     <>
       <SEO
-        title="Websites That Convert. Systems That Handle The Rest."
-        description="GrowtivAI builds fast custom websites and practical AI systems that turn visitors into genuine inquiries and answer customers 24/7."
+        title="Websites & AI Automation"
+        description="GrowtivAI builds fast custom websites and practical WhatsApp & voice AI systems for Indian businesses. Turn visitors into enquiries 24/7."
         canonicalPath="/"
       />
 

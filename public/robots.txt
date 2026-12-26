@@ -1,4 +1,19 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://growtivai.com/sitemap.xml
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+Sitemap: https://growtivai.vercel.app/sitemap.xml

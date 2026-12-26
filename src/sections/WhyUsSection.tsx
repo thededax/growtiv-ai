@@ -13,37 +13,37 @@ import SpotlightCard from '../components/ui/spotlight-card';
 const DIFFERENTIATORS = [
   {
     icon: Compass,
-    title: 'Built Around Your Real Workflows',
+    title: 'Built Around How You Work',
     description:
-      'We never force generic templates or push unnecessary AI tools. Every website and automation system is custom-built around how your business actually handles customers.',
-    badge: 'Custom Architecture',
+      'Built around how you handle customers. No AI you don’t need.',
+    badge: 'Custom Build',
   },
   {
     icon: Eye,
-    title: 'Working Demos, Not Slide Decks',
+    title: 'See It Working First',
     description:
-      'We show you real interactive demos and live workflow prototypes before asking you to commit. You test reality, not agency sales talk.',
-    badge: 'Verifiable Proof',
+      'Test a working demo before you commit.',
+    badge: 'Proof First',
   },
   {
     icon: FileCheck,
     title: 'Clear Scope & Milestone Delivery',
     description:
-      'Every project has a strictly defined deliverable roadmap with milestone-based sign-offs. You inspect and test the working system before making the final payment.',
+      'Clear milestones. You test the system before final payment.',
     badge: 'Zero Surprise Fees',
   },
   {
     icon: Share2,
     title: 'Works with the Tools You Already Use',
     description:
-      'We connect directly with your existing tools: WhatsApp Business API, Zoho CRM, LeadSquared, Google Sheets, Razorpay, and modern cloud databases.',
-    badge: 'Native Ecosystem',
+      'WhatsApp Business API, Zoho CRM, LeadSquared, Google Sheets, Razorpay and cloud databases.',
+    badge: 'Your Tools',
   },
   {
     icon: HeartHandshake,
     title: 'Full Code Ownership & Ongoing Support',
     description:
-      'You receive 100% administrative ownership of your code and workflows, step-by-step video tutorials for your staff, and agreed maintenance so you’re never stranded.',
+      'You own the code and workflows. Training videos and agreed maintenance included.',
     badge: 'Full Ownership',
   },
 ];
@@ -59,7 +59,7 @@ export default function WhyUsSection() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
           <div className="mb-2 sm:mb-3">
             <ShinyText
-              text="THE GROWTIVAI STANDARD"
+              text="OUR STANDARD"
               speed={3.5}
               className="font-body font-semibold uppercase tracking-widest text-[11px] sm:text-sm text-emerald-400"
             />
@@ -71,7 +71,7 @@ export default function WhyUsSection() {
             Why GrowtivAI
           </h2>
           <p className="font-body text-white/80 text-xs sm:text-base md:text-lg mt-2.5 sm:mt-4 leading-relaxed">
-            We operate as an engineering partner, not a middleman agency. We don’t sell buzzwords—we solve the specific problem that costs your business the most time or money.
+            We fix what costs you the most time or money.
           </p>
         </div>
 
@@ -113,8 +113,8 @@ export default function WhyUsSection() {
                     </p>
                   </div>
 
-                  <div className="mt-4 sm:mt-8 pt-3 sm:pt-4 border-t border-white/10 flex items-center justify-between text-[11px] sm:text-xs font-mono text-white/50">
-                    <span>Deliverable Standard</span>
+                  <div className="mt-4 sm:mt-8 pt-3 sm:pt-4 border-t border-white/10 flex items-center justify-between text-[11px] sm:text-xs font-mono text-white/70">
+                    <span>Our Standard</span>
                     <span className="text-emerald-400 font-semibold">0{index + 1}</span>
                   </div>
                 </SpotlightCard>
@@ -125,7 +125,7 @@ export default function WhyUsSection() {
 
         {/* Quick Transition Cue */}
         <div className="text-center">
-          <p className="font-body text-xs sm:text-sm text-white/60 mb-2">
+          <p className="font-body text-xs sm:text-sm text-white/70 mb-2">
             Have questions before reaching out?
           </p>
           <a

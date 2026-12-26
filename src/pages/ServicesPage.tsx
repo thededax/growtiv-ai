@@ -29,8 +29,8 @@ export default function ServicesPage() {
   return (
     <>
       <SEO
-        title="Services — Custom Websites, Software & AI Systems"
-        description="Two ways GrowtivAI helps Indian businesses grow: Custom Website & Software Development and Practical AI Systems for customer enquiry handling and business automation."
+        title="Websites, Custom Software & AI Systems"
+        description="Two growth pillars for Indian businesses: custom websites & business software, plus WhatsApp, voice & workflow AI systems with clear scope."
         canonicalPath="/services"
       />
 
@@ -64,7 +64,7 @@ export default function ServicesPage() {
                     <span className="text-xs font-mono text-emerald-300 uppercase tracking-widest font-semibold">
                       Service 01
                     </span>
-                    <ArrowDown className="w-4 h-4 text-white/40 group-hover:text-emerald-400 group-hover:translate-y-0.5 transition-all" />
+                    <ArrowDown className="w-4 h-4 text-white/70 group-hover:text-emerald-400 group-hover:translate-y-0.5 transition-all" />
                   </div>
                   <h2 className="font-heading font-bold text-base sm:text-xl uppercase text-white mb-1">
                     Custom Website &amp; Software Development
@@ -89,7 +89,7 @@ export default function ServicesPage() {
                     <span className="text-xs font-mono text-emerald-300 uppercase tracking-widest font-semibold">
                       Service 02
                     </span>
-                    <ArrowDown className="w-4 h-4 text-white/40 group-hover:text-emerald-400 group-hover:translate-y-0.5 transition-all" />
+                    <ArrowDown className="w-4 h-4 text-white/70 group-hover:text-emerald-400 group-hover:translate-y-0.5 transition-all" />
                   </div>
                   <h2 className="font-heading font-bold text-base sm:text-xl uppercase text-white mb-1">
                     AI Systems &amp; Automation
@@ -118,7 +118,7 @@ export default function ServicesPage() {
             <div className="max-w-3xl mb-8 sm:mb-12">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono uppercase tracking-widest mb-3 sm:mb-4">
                 <Globe className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Service 01 • Web &amp; Software Engine</span>
+                <span>Service 01 • Websites &amp; Software</span>
               </div>
 
               <h2 className="font-heading font-bold text-2xl sm:text-4xl md:text-5xl uppercase tracking-tight text-white mb-3 sm:mb-4">
@@ -126,7 +126,7 @@ export default function ServicesPage() {
               </h2>
 
               <p className="font-body text-white/80 text-sm sm:text-lg leading-relaxed">
-                Your business isn’t generic. Your website or software should be built around how your customers actually decide, how your team operates, and what brings you real revenue.
+                Built around your customers, team and revenue.
               </p>
             </div>
 
@@ -140,7 +140,7 @@ export default function ServicesPage() {
                   </h3>
                 </div>
                 <p className="font-body text-xs sm:text-base text-white/75 leading-relaxed">
-                  Building a fast, professional online presence designed to turn curious visitors into paying customers. Rather than a static digital brochure, your website clearly explains what you do, shows proof of work, and makes reaching out on WhatsApp or form effortless.
+                  A fast website that shows your work and gets customers to contact you.
                 </p>
               </div>
 
@@ -152,16 +152,16 @@ export default function ServicesPage() {
                   </h3>
                 </div>
                 <p className="font-body text-xs sm:text-base text-white/75 leading-relaxed">
-                  Creating a simple, private digital tool for a specific business task—such as tracking leads, managing clinic appointments, or generating banquet quotes—so your team stops juggling handwritten diaries, separate spreadsheets, and personal chats.
+                  A private tool for one task, like lead tracking, clinic appointments or banquet quotes.
                 </p>
               </div>
             </div>
 
             {/* What Can We Build? */}
             <div className="mb-8 sm:mb-12">
-              <p className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-3.5">
-                Available Solution Categories
-              </p>
+              <h3 className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-3.5">
+                What We Build
+              </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                 {/* Business Websites */}
@@ -173,11 +173,11 @@ export default function ServicesPage() {
                   <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-white/80 font-body">
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong>Credibility Websites:</strong> Fast, clean company portals that explain your offerings simply and establish immediate trust.</span>
+                      <span><strong>Credibility Websites:</strong> Fast company sites that build trust.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong>High-Converting Funnels:</strong> Lead-generation pages built with 1-tap WhatsApp consultation triggers.</span>
+                      <span><strong>Lead Pages:</strong> Pages with one-tap WhatsApp.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -185,7 +185,7 @@ export default function ServicesPage() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong>Campaign Landing Pages:</strong> Ultra-fast, single-purpose landing pages optimized for Google and Meta ads.</span>
+                      <span><strong>Campaign Landing Pages:</strong> Fast pages for Google and Meta ads.</span>
                     </li>
                   </ul>
                 </div>
@@ -199,19 +199,19 @@ export default function ServicesPage() {
                   <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-white/80 font-body">
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong>Internal Operations Dashboards:</strong> Centralized views of daily bookings, project milestones, and client requests.</span>
+                      <span><strong>Team Dashboards:</strong> Bookings, milestones and requests in one view.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong>Lead &amp; Enquiry Management:</strong> Track prospect status from first touchpoint to site visit and final payment.</span>
+                      <span><strong>Lead &amp; Enquiry Management:</strong> Track leads from first message to final payment.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong>Booking &amp; Scheduling Engines:</strong> Slot-reservation tools for clinics, salons, coaching institutes, and banquet venues.</span>
+                      <span><strong>Booking Systems:</strong> For clinics, salons, coaching and banquets.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong>Process-Specific Web Apps:</strong> Tools customized around your exact business logic and team roles.</span>
+                      <span><strong>Custom Web Apps:</strong> Built around your process.</span>
                     </li>
                   </ul>
                 </div>
@@ -220,40 +220,40 @@ export default function ServicesPage() {
 
             {/* How Does It Work? (4 Steps) */}
             <div className="mb-8 sm:mb-12">
-              <p className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-3.5">
-                Our 4-Step Engineering Process
-              </p>
+              <h3 className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-3.5">
+                Our 4-Step Process
+              </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 {[
                   {
                     step: '01',
-                    title: 'Understand the Bottleneck',
-                    desc: 'We discuss your business, target customers, and the specific operational bottleneck you want to solve.',
+                    title: 'Understand the Problem',
+                    desc: 'We learn your business and the problem to solve.',
                   },
                   {
                     step: '02',
                     title: 'Plan Scope & Flow',
-                    desc: 'We define the exact pages, user flow, and technical architecture required to meet your agreed goals.',
+                    desc: 'We agree on pages, user flow and tech.',
                   },
                   {
                     step: '03',
                     title: 'Design and Build',
-                    desc: 'We engineer the website or software in private staging, reviewing milestones and test scenarios with you.',
+                    desc: 'We build privately and review each milestone with you.',
                   },
                   {
                     step: '04',
                     title: 'Test, Launch & Handover',
-                    desc: 'We test performance across mobile devices, fix identified issues, and provide complete handover and staff training.',
+                    desc: 'We test on mobile, fix issues and train your staff.',
                   },
                 ].map((item) => (
                   <div key={item.step} className="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/10">
                     <span className="font-heading font-bold text-xl sm:text-2xl text-emerald-400 block mb-1.5 sm:mb-2">
                       {item.step}
                     </span>
-                    <h5 className="font-heading font-bold text-xs sm:text-sm uppercase text-white mb-1 sm:mb-1.5">
+                    <h4 className="font-heading font-bold text-xs sm:text-sm uppercase text-white mb-1 sm:mb-1.5">
                       {item.title}
-                    </h5>
+                    </h4>
                     <p className="font-body text-xs text-white/70 leading-relaxed">
                       {item.desc}
                     </p>
@@ -264,30 +264,30 @@ export default function ServicesPage() {
 
             {/* Business Value */}
             <div className="mb-6 sm:mb-10 p-4 sm:p-6 rounded-2xl bg-emerald-950/40 border border-emerald-500/20">
-              <h4 className="font-heading font-bold text-sm sm:text-base uppercase text-emerald-300 mb-2.5 sm:mb-3 flex items-center gap-2">
+              <h3 className="font-heading font-bold text-sm sm:text-base uppercase text-emerald-300 mb-2.5 sm:mb-3 flex items-center gap-2">
                 <Sparkles className="w-4 h-4" />
-                Practical Business Value
-              </h4>
+                What You Get
+              </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3 text-xs sm:text-sm text-white/80 font-body">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Present your business with modern credibility</span>
+                  <span>A website people trust</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Explain your offerings in clear, plain language</span>
+                  <span>Your services explained in plain words</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Give visitors an instant 1-tap way to enquire</span>
+                  <span>One-tap enquiry for visitors</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Organize business tasks in a single unified view</span>
+                  <span>Your business tasks in one view</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Eliminate avoidable manual coordination work</span>
+                  <span>Less manual coordination</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -327,36 +327,36 @@ export default function ServicesPage() {
             <div className="max-w-3xl mb-8 sm:mb-12">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono uppercase tracking-widest mb-3 sm:mb-4">
                 <Bot className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Service 02 • Practical AI Systems</span>
+                <span>Service 02 • AI Systems</span>
               </div>
 
               <h2 className="font-heading font-bold text-2xl sm:text-4xl md:text-5xl uppercase tracking-tight text-white mb-3 sm:mb-4">
-                AI Systems That Handle Customer Communication.
+                AI That Replies to Customers.
               </h2>
 
               <p className="font-body text-white/80 text-sm sm:text-lg leading-relaxed">
-                Practical WhatsApp assistants, voice agents, and background automations that answer customer questions in seconds, log leads, and keep your business running when you’re busy or closed.
+                WhatsApp, voice and automation that reply fast and save leads, even after hours.
               </p>
             </div>
 
             {/* What are AI Systems? Plain English */}
             <div className="p-4 sm:p-8 rounded-2xl bg-white/[0.03] border border-white/10 mb-8 sm:mb-12">
               <h3 className="font-heading font-bold text-lg sm:text-xl uppercase text-white mb-2 sm:mb-3">
-                What are AI Systems? (In Plain English)
+                What Is an AI System?
               </h3>
               <p className="font-body text-xs sm:text-base text-white/80 leading-relaxed mb-3 sm:mb-4">
-                An AI system is a digital assistant configured to handle specific, repetitive communication tasks. It can answer customer questions on WhatsApp within 30 seconds, share catalog PDFs, verify buyer budgets, or alert your sales team when a high-value lead arrives.
+                A digital assistant for repeat messages and calls. It replies on WhatsApp within 30 seconds, sends catalogues, checks budgets and flags strong leads.
               </p>
               <p className="font-body text-xs sm:text-sm text-emerald-300/90 leading-relaxed">
-                <strong>Important distinction:</strong> Our AI systems work strictly within approved business information and guardrails. They are built to assist your team and prevent missed enquiries—not fabricate answers or replace human judgment.
+                <strong>Note:</strong> It works within what you approve and supports your team, without replacing their judgment.
               </p>
             </div>
 
             {/* Three Capabilities Within AI Systems */}
             <div className="mb-8 sm:mb-12">
-              <p className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-3.5">
-                Three Core Capabilities Within AI Systems
-              </p>
+              <h3 className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-3.5">
+                Three Things We Set Up
+              </h3>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
                 
@@ -373,11 +373,11 @@ export default function ServicesPage() {
                       AI Voice Agents
                     </h4>
                     <p className="font-body text-xs sm:text-sm text-white/75 leading-relaxed mb-3 sm:mb-4">
-                      Configured phone assistants that answer routine calls, answer standard questions, collect caller details, and route priority inquiries to your staff.
+                      Answers routine calls, takes details and sends priority calls to staff.
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-xs font-body text-white/70 italic">
-                    &ldquo;When staff cannot answer every incoming call, a configured voice agent handles routine enquiries and records caller details for priority team follow-up.&rdquo;
+                    Example: Your team is busy. The agent answers and saves the details.
                   </div>
                 </div>
 
@@ -394,11 +394,11 @@ export default function ServicesPage() {
                       AI WhatsApp Agents
                     </h4>
                     <p className="font-body text-xs sm:text-sm text-white/75 leading-relaxed mb-3 sm:mb-4">
-                      Official WhatsApp Cloud API assistants that greet leads, share approved brochures, qualify budgets, and book appointments 24/7.
+                      Official WhatsApp Cloud API. Greets leads, shares brochures, checks budgets and books 24/7.
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-xs font-body text-white/70 italic">
-                    &ldquo;When customers ask about property floorplans or clinic timings on WhatsApp, an agent responds in 30 seconds using approved business information.&rdquo;
+                    Example: A floor plan request gets a reply in 30 seconds.
                   </div>
                 </div>
 
@@ -415,11 +415,11 @@ export default function ServicesPage() {
                       Custom AI Automations
                     </h4>
                     <p className="font-body text-xs sm:text-sm text-white/75 leading-relaxed mb-3 sm:mb-4">
-                      Automated connections linking WhatsApp, Google Sheets, CRMs (Zoho/LeadSquared), and payment alerts with zero manual typing.
+                      Connects WhatsApp, Sheets, Zoho/LeadSquared and payment alerts. No manual typing.
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-xs font-body text-white/70 italic">
-                    &ldquo;Automatically record new enquiries into Google Sheets or Zoho CRM, alert your sales team, and trigger scheduled follow-up reminders.&rdquo;
+                    Example: A new lead is saved, your team is alerted and a follow-up is set.
                   </div>
                 </div>
 
@@ -428,40 +428,40 @@ export default function ServicesPage() {
 
             {/* How Does It Work? (4 Steps) */}
             <div className="mb-8 sm:mb-12">
-              <p className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-3.5">
-                Our 4-Step Implementation Process
-              </p>
+              <h3 className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold mb-3.5">
+                Our 4-Step Setup
+              </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 {[
                   {
                     step: '01',
-                    title: 'Identify Repetitive Tasks',
-                    desc: 'We pinpoint where your team loses hours, misses customer calls, or types the same replies repeatedly.',
+                    title: 'Find Repeat Tasks',
+                    desc: 'We find lost hours, missed calls and repeat replies.',
                   },
                   {
                     step: '02',
-                    title: 'Define Approved Knowledge',
-                    desc: 'We agree on verified business facts, approved pricing ranges, and the exact moment a human staff member takes over.',
+                    title: 'Set AI Limits',
+                    desc: 'We set facts, price ranges and when staff take over.',
                   },
                   {
                     step: '03',
-                    title: 'Connect Official APIs & CRM',
-                    desc: 'We configure the AI agent with official WhatsApp Cloud APIs, Google Sheets, or CRM pipelines with zero prompt hallucinations.',
+                    title: 'Connect WhatsApp & CRM',
+                    desc: 'We connect the official WhatsApp Cloud API, Sheets or CRM.',
                   },
                   {
                     step: '04',
-                    title: 'Stress-Test & Handover',
-                    desc: 'We test realistic customer scenarios, verify guardrails, and train your staff before going live.',
+                    title: 'Test & Handover',
+                    desc: 'We test, check limits and train staff.',
                   },
                 ].map((item) => (
                   <div key={item.step} className="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/10">
                     <span className="font-heading font-bold text-xl sm:text-2xl text-emerald-400 block mb-1.5 sm:mb-2">
                       {item.step}
                     </span>
-                    <h5 className="font-heading font-bold text-xs sm:text-sm uppercase text-white mb-1 sm:mb-1.5">
+                    <h4 className="font-heading font-bold text-xs sm:text-sm uppercase text-white mb-1 sm:mb-1.5">
                       {item.title}
-                    </h5>
+                    </h4>
                     <p className="font-body text-xs text-white/70 leading-relaxed">
                       {item.desc}
                     </p>
@@ -472,14 +472,14 @@ export default function ServicesPage() {
 
             {/* Business Value */}
             <div className="mb-6 sm:mb-10 p-4 sm:p-6 rounded-2xl bg-emerald-950/40 border border-emerald-500/20">
-              <h4 className="font-heading font-bold text-sm sm:text-base uppercase text-emerald-300 mb-2.5 sm:mb-3 flex items-center gap-2">
+              <h3 className="font-heading font-bold text-sm sm:text-base uppercase text-emerald-300 mb-2.5 sm:mb-3 flex items-center gap-2">
                 <Sparkles className="w-4 h-4" />
-                Practical Business Value
-              </h4>
+                What You Get
+              </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3 text-xs sm:text-sm text-white/80 font-body">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Replies to customer inquiries in under 30 seconds</span>
+                  <span>Replies in under 30 seconds</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -487,11 +487,11 @@ export default function ServicesPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Automatic lead organization in Google Sheets or CRM</span>
+                  <span>Leads saved automatically in Sheets or CRM</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Zero missed weekend and late-evening prospect leads</span>
+                  <span>Replies to weekend and late-evening enquiries</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -499,7 +499,7 @@ export default function ServicesPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Bilingual support tailored for Indian buyers (English + Hindi)</span>
+                  <span>Replies in English and Hindi</span>
                 </div>
               </div>
             </div>
@@ -514,10 +514,10 @@ export default function ServicesPage() {
                 <ArrowRight className="w-4 h-4 text-[#0B3215]" />
               </Link>
               <Link
-                to="/work?category=ai-systems"
+                to="/work"
                 className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white font-heading font-semibold text-xs uppercase tracking-wider transition-all active:scale-95 text-center"
               >
-                <span>Explore AI Demos</span>
+                <span>Explore Client Work</span>
               </Link>
             </div>
 
@@ -527,11 +527,11 @@ export default function ServicesPage() {
         {/* ── 4. Closing CTA Section ─────────────────────────────────── */}
         <section className="px-4 sm:px-8 md:px-12 max-w-7xl mx-auto">
           <div className="rounded-[24px] sm:rounded-[36px] md:rounded-[44px] bg-gradient-to-b from-white/[0.08] to-white/[0.03] border border-white/20 p-5 sm:p-10 md:p-16 text-center max-w-4xl mx-auto shadow-2xl">
-            <h3 className="font-heading font-bold text-2xl sm:text-4xl md:text-5xl uppercase tracking-tight text-white mb-3 sm:mb-4">
+            <h2 className="font-heading font-bold text-2xl sm:text-4xl md:text-5xl uppercase tracking-tight text-white mb-3 sm:mb-4">
               Let&rsquo;s Build the Right Solution for Your Business.
-            </h3>
+            </h2>
             <p className="font-body text-white/80 text-xs sm:text-base md:text-lg max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed">
-              Tell us what is costing your business the most time or money right now. We’ll help you choose the right starting point, whether that’s a custom website, internal software, a WhatsApp AI assistant, or a unified system.
+              Tell us your biggest problem. We’ll suggest a website, software, WhatsApp AI or a mix.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
@@ -541,7 +541,7 @@ export default function ServicesPage() {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white text-[#0B3215] font-heading font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-neutral-100 transition-all shadow-xl active:scale-95 text-center"
                 >
                   <PhoneCall className="w-4 h-4 text-[#0B3215]" />
-                  <span>Book a Discovery Call</span>
+                  <span>Book a Free Call</span>
                 </Link>
               </Magnet>
 
@@ -549,8 +549,8 @@ export default function ServicesPage() {
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
-                  rel="noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-xl active:scale-95 text-center"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-xl active:scale-95 text-center"
                 >
                   <MessageSquare className="w-4 h-4 text-emerald-200" />
                   <span>Chat on WhatsApp</span>

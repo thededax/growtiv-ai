@@ -14,10 +14,11 @@ import SEO from '../components/SEO';
 import SpotlightCard from '../components/ui/spotlight-card';
 import Magnet from '../components/Magnet';
 import { SITE_CONFIG, getWhatsAppUrl } from '../data/siteConfig';
+import { validateLeadForm, buildLeadWhatsAppUrl } from '../lib/leadForm';
 
 export default function ContactPage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
@@ -33,25 +34,33 @@ export default function ContactPage() {
     e.preventDefault();
     setErrorMessage(null);
 
-    // Basic client validation
-    if (!formData.name.trim() || (!formData.email.trim() && !formData.phone.trim())) {
-      setErrorMessage('Please provide your name along with an email address or phone number.');
+    const input = {
+      name: formData.name,
+      businessName: formData.businessName,
+      email: formData.email,
+      phone: formData.phone,
+      serviceNeeded: formData.serviceNeeded,
+      message: formData.message,
+      sourceLabel: 'Contact Page' as const,
+    };
+
+    const { valid, error } = validateLeadForm(input);
+    if (!valid) {
+      setErrorMessage(error);
       return;
     }
 
-    setSubmitting(true);
-    // Simulate robust async submission / storage
-    setTimeout(() => {
-      setSubmitting(false);
-      setFormSubmitted(true);
-    }, 600);
+    const url = buildLeadWhatsAppUrl(input);
+    setWhatsappUrl(url);
+    setFormSubmitted(true);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
     <>
       <SEO
-        title="Contact Us & Book Discovery Call — GrowtivAI"
-        description="Book a 30-minute discovery call with GrowtivAI to discuss your website or AI automation requirements. Direct engineer consultation with clear roadmap."
+        title="Contact & Book a Free Call"
+        description="Book a free 30-minute discovery call or message GrowtivAI on WhatsApp to discuss custom websites, business software, or AI automation."
         canonicalPath="/contact"
       />
 
@@ -94,8 +103,8 @@ export default function ContactPage() {
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
-                rel="noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 px-6 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-semibold text-xs uppercase tracking-wider transition-colors shadow-md active:scale-95 text-center"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 px-6 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-heading font-semibold text-xs uppercase tracking-wider transition-colors shadow-md active:scale-95 text-center"
               >
                 <MessageSquare className="w-4 h-4 text-emerald-200" />
                 <span>Open WhatsApp Chat</span>
@@ -120,8 +129,13 @@ export default function ContactPage() {
 
               <div className="flex items-center gap-3 text-xs sm:text-sm font-body text-white/80">
                 <PhoneCall className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>{SITE_CONFIG.phone}</span>
-                <span className="text-[10px] text-white/50 font-mono">(Mon–Sat, 10am–7pm IST)</span>
+                <a
+                  href={`tel:+${SITE_CONFIG.whatsappNumber}`}
+                  className="hover:text-white underline"
+                >
+                  {SITE_CONFIG.phone}
+                </a>
+                <span className="text-[10px] text-white/70 font-mono">({SITE_CONFIG.supportHours})</span>
               </div>
 
               <div className="flex items-center gap-3 text-xs sm:text-sm font-body text-white/80">
@@ -177,26 +191,41 @@ export default function ContactPage() {
                     ✓
                   </div>
                   <h3 className="font-heading font-bold text-xl sm:text-2xl uppercase mb-2 text-white">
-                    Discovery Request Received
+                    WhatsApp Handoff Ready
                   </h3>
                   <p className="font-body text-white/80 text-xs sm:text-base max-w-md mx-auto leading-relaxed mb-6">
-                    Thank you! Our systems architect will review your business requirements and contact you within 24 hours with an actionable roadmap.
+                    Your inquiry summary has been prepared for our WhatsApp Discovery Desk. If WhatsApp did not open automatically, click below.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setFormSubmitted(false)}
-                    className="text-xs uppercase tracking-widest text-emerald-300 hover:text-white underline font-mono"
-                  >
-                    Send another inquiry
-                  </button>
+                  <div className="flex flex-col items-center gap-3">
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-heading font-semibold text-xs uppercase tracking-wider transition-colors shadow-lg"
+                    >
+                      <MessageSquare className="w-4 h-4 text-emerald-200" />
+                      <span>Open WhatsApp Now</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFormSubmitted(false);
+                        setWhatsappUrl('');
+                        setErrorMessage(null);
+                      }}
+                      className="text-xs uppercase tracking-widest text-emerald-300 hover:text-white underline font-mono"
+                    >
+                      Send another inquiry
+                    </button>
+                  </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-5">
+                <form onSubmit={handleSubmit} noValidate className="space-y-3.5 sm:space-y-5">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <PhoneCall className="w-4 h-4 text-emerald-400" />
                       <h2 className="font-heading font-bold text-lg sm:text-2xl uppercase tracking-tight text-white">
-                        Book a Discovery Call
+                        Book a Free Call
                       </h2>
                     </div>
                     <p className="text-white/70 font-body text-xs sm:text-sm">
@@ -205,7 +234,10 @@ export default function ContactPage() {
                   </div>
 
                   {errorMessage && (
-                    <div className="p-3 rounded-xl bg-red-500/20 border border-red-500/40 text-red-200 text-xs flex items-center gap-2">
+                    <div
+                      role="alert"
+                      className="p-3 rounded-xl bg-red-500/20 border border-red-500/40 text-red-200 text-xs flex items-center gap-2"
+                    >
                       <AlertCircle className="w-4 h-4 shrink-0 text-red-300" />
                       <span>{errorMessage}</span>
                     </div>
@@ -214,12 +246,17 @@ export default function ContactPage() {
                   {/* Name & Business Name */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
-                      <label className="block text-xs uppercase font-mono font-semibold tracking-wider text-white/75 mb-1 sm:mb-1.5">
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-xs uppercase font-mono font-semibold tracking-wider text-white/75 mb-1 sm:mb-1.5"
+                      >
                         Your Name *
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         required
+                        aria-required="true"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Vikram Mehta"
@@ -228,10 +265,14 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs uppercase font-mono font-semibold tracking-wider text-white/75 mb-1 sm:mb-1.5">
+                      <label
+                        htmlFor="contact-business"
+                        className="block text-xs uppercase font-mono font-semibold tracking-wider text-white/75 mb-1 sm:mb-1.5"
+                      >
                         Business / Brand Name
                       </label>
                       <input
+                        id="contact-business"
                         type="text"
                         value={formData.businessName}
                         onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
@@ -244,10 +285,14 @@ export default function ContactPage() {
                   {/* Email & Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
-                      <label className="block text-xs uppercase font-mono font-semibold tracking-wider text-white/75 mb-1 sm:mb-1.5">
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-xs uppercase font-mono font-semibold tracking-wider text-white/75 mb-1 sm:mb-1.5"
+                      >
                         Work Email
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -257,12 +302,17 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs uppercase font-mono font-semibold tracking-wider text-white/75 mb-1 sm:mb-1.5">
+                      <label
+                        htmlFor="contact-phone"
+                        className="block text-xs uppercase font-mono font-semibold tracking-wider text-white/75 mb-1 sm:mb-1.5"
+                      >
                         Phone / WhatsApp *
                       </label>
                       <input
+                        id="contact-phone"
                         type="tel"
                         required
+                        aria-required="true"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 98765 43210"
@@ -273,10 +323,15 @@ export default function ContactPage() {
 
                   {/* Type of help needed */}
                   <div>
-                    <label className="block text-xs uppercase font-mono font-semibold tracking-wider text-white/75 mb-1 sm:mb-1.5">
+                    <label
+                      htmlFor="contact-service"
+                      className="block text-xs uppercase font-mono font-semibold tracking-wider text-white/75 mb-1 sm:mb-1.5"
+                    >
                       Type of Help Needed *
                     </label>
                     <select
+                      id="contact-service"
+                      aria-required="true"
                       value={formData.serviceNeeded}
                       onChange={(e) => setFormData({ ...formData, serviceNeeded: e.target.value })}
                       className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-[#0B3215] border border-white/20 text-white focus:outline-none focus:border-emerald-400 transition-colors text-sm"
@@ -291,10 +346,14 @@ export default function ContactPage() {
 
                   {/* Short message */}
                   <div>
-                    <label className="block text-xs uppercase font-mono font-semibold tracking-wider text-white/75 mb-1 sm:mb-1.5">
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-xs uppercase font-mono font-semibold tracking-wider text-white/75 mb-1 sm:mb-1.5"
+                    >
                       What would you like to improve?
                     </label>
                     <textarea
+                      id="contact-message"
                       rows={3}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -307,15 +366,14 @@ export default function ContactPage() {
                   <Magnet padding={40} strength={3.5} className="w-full block pt-1 sm:pt-2">
                     <button
                       type="submit"
-                      disabled={submitting}
-                      className="w-full py-3.5 sm:py-4 rounded-full bg-white text-[#0B3215] font-body font-bold uppercase tracking-widest text-xs sm:text-sm hover:bg-neutral-100 transition-all duration-300 shadow-xl active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-70"
+                      className="w-full py-3.5 sm:py-4 rounded-full bg-white text-[#0B3215] font-body font-bold uppercase tracking-widest text-xs sm:text-sm hover:bg-neutral-100 transition-all duration-300 shadow-xl active:scale-[0.99] flex items-center justify-center gap-2"
                     >
-                      <span>{submitting ? 'Sending Request...' : 'Book Discovery Call'}</span>
+                      <span>Book Discovery Call</span>
                       <ArrowRight className="w-4 h-4 text-[#0B3215]" />
                     </button>
                   </Magnet>
 
-                  <p className="text-center text-white/50 text-[10px] sm:text-[11px] font-mono">
+                  <p className="text-center text-white/70 text-[10px] sm:text-[11px] font-mono">
                     Confidential • Zero spam • Direct engineer consultation within 24 hours
                   </p>
                 </form>

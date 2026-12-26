@@ -7,7 +7,7 @@ const FAQS = [
   {
     question: 'How much does a custom website or AI system cost?',
     answer:
-      'Every business has different requirements, so we don’t force rigid package pricing. During a free 30-minute discovery call, we review your exact enquiry channels and requirements. Then we provide a clear, fixed-price proposal with milestone deliverables—so you know exactly what you’re paying for before any commitment.',
+      'It depends on your needs. After a free 30-minute call, you get a fixed price with milestones before you commit.',
   },
   {
     question: 'How long does a project take from kickoff to handover?',
@@ -53,7 +53,7 @@ export default function FAQSection() {
         <div className="text-center mb-8 sm:mb-16">
           <div className="mb-2 sm:mb-3">
             <ShinyText
-              text="TRANSPARENT ANSWERS • NO JARGON"
+              text="BEFORE YOU BOOK"
               speed={3.5}
               className="font-body font-semibold uppercase tracking-widest text-[11px] sm:text-sm text-emerald-400"
             />
@@ -65,7 +65,7 @@ export default function FAQSection() {
             Frequently Asked Questions
           </h2>
           <p className="font-body text-white/75 text-xs sm:text-base md:text-lg mt-2.5 sm:mt-4 max-w-xl mx-auto leading-relaxed">
-            Straightforward answers to the questions Indian business owners ask before working with us.
+            Common questions before starting.
           </p>
         </div>
 
@@ -125,7 +125,7 @@ export default function FAQSection() {
           <div className="flex items-center gap-3">
             <HelpCircle className="w-5 h-5 text-emerald-400 shrink-0" />
             <span className="font-body text-xs sm:text-sm text-white/80 text-left">
-              Have a specific question about your technical setup?
+              Have another question?
             </span>
           </div>
           <a

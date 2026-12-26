@@ -27,7 +27,7 @@ export default function ServicesSection() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16 md:mb-24">
           <div className="mb-2 sm:mb-3">
             <ShinyText
-              text="TWO CORE SERVICES • ZERO FLUFF"
+              text="WHAT WE BUILD"
               speed={3.5}
               className="font-body font-semibold uppercase tracking-widest text-[11px] sm:text-sm text-emerald-400"
             />
@@ -39,7 +39,7 @@ export default function ServicesSection() {
             Our Core Services
           </h2>
           <p className="font-body text-white/80 text-xs sm:text-base md:text-lg mt-2.5 sm:mt-4 leading-relaxed">
-            We don’t build pretty websites that sit empty, and we don’t sell experimental AI toys that confuse your customers. We build two things: websites that turn visitors into genuine inquiries, and practical AI systems that handle daily customer communication.
+            Websites that bring enquiries. AI that handles daily customer messages.
           </p>
         </div>
 
@@ -66,8 +66,8 @@ export default function ServicesSection() {
                     <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" />
                     <span>Service 01</span>
                   </div>
-                  <span className="text-[10px] sm:text-xs font-mono text-white/50 uppercase tracking-widest">
-                    Web &amp; Software Engine
+                  <span className="text-[10px] sm:text-xs font-mono text-white/70 uppercase tracking-widest">
+                    Websites &amp; Software
                   </span>
                 </div>
 
@@ -76,7 +76,7 @@ export default function ServicesSection() {
                 </h3>
 
                 <p className="font-body text-white/80 text-xs sm:text-base leading-relaxed mb-4 sm:mb-6">
-                  Fast, clean websites and custom software tools designed around how Indian customers actually buy. Built to load in under 2 seconds on mobile, explain your offerings simply, and make it effortless for prospects to reach out.
+                  Fast, clean websites and custom software tools designed around how Indian customers actually buy. Built with mobile-first performance best practices for Indian 4G/5G networks to explain your offerings simply and make it effortless for prospects to reach out.
                 </p>
 
                 {/* Interactive Visual Preview: Website Performance & Conversion */}
@@ -86,11 +86,11 @@ export default function ServicesSection() {
                       <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-red-400/80" />
                       <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-amber-400/80" />
                       <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400/80" />
-                      <span className="ml-1.5 sm:ml-2 text-white/90">growtivai.com/preview</span>
+                      <span className="ml-1.5 sm:ml-2 text-white/90">growtivai.vercel.app</span>
                     </div>
                     <div className="flex items-center gap-1 sm:gap-1.5 text-emerald-400 font-semibold">
                       <Gauge className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                      <span>99 PageSpeed</span>
+                      <span>Mobile-First UX</span>
                     </div>
                   </div>
 
@@ -105,7 +105,7 @@ export default function ServicesSection() {
                     <div className="flex items-center justify-between text-white/80 bg-white/[0.03] p-2 sm:p-2.5 rounded-lg border border-white/5">
                       <span className="flex items-center gap-1.5 sm:gap-2">
                         <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" />
-                        Conversion Funnel
+                        Enquiry Flow
                       </span>
                       <span className="text-emerald-400">1-Tap WhatsApp &amp; Forms</span>
                     </div>
@@ -119,11 +119,11 @@ export default function ServicesSection() {
                   </p>
                   {[
                     'High-Speed Custom Websites & Portals',
-                    'Landing Pages Optimized for Google & Meta Ad Conversions',
-                    'Custom Business Software & Internal Workflow Dashboards',
-                    'Mobile-First UX Tailored for Indian 4G/5G Users',
+                    'Landing Pages for Google & Meta Ads',
+                    'Business Software & Team Dashboards',
+                    'Mobile-First Design for 4G/5G Users',
                     '1-Tap WhatsApp, Lead Form & Direct CRM Integrations',
-                    'Clean Handover with Full Code Ownership & Ongoing Support',
+                    'Full Code Ownership & Ongoing Support',
                   ].map((feat) => (
                     <div key={feat} className="flex items-start gap-2 sm:gap-2.5">
                       <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -135,7 +135,7 @@ export default function ServicesSection() {
 
               {/* Service Card CTA */}
               <div className="pt-4 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
-                <span className="text-[11px] sm:text-xs font-mono text-white/60">
+                <span className="text-[11px] sm:text-xs font-mono text-white/70">
                   Fixed Scope • Tested Before Handover
                 </span>
                 <Magnet padding={40} strength={3}>
@@ -171,7 +171,7 @@ export default function ServicesSection() {
                     <Bot className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" />
                     <span>Service 02</span>
                   </div>
-                  <span className="text-[10px] sm:text-xs font-mono text-white/50 uppercase tracking-widest">
+                  <span className="text-[10px] sm:text-xs font-mono text-white/70 uppercase tracking-widest">
                     Automation &amp; AI Desk
                   </span>
                 </div>
@@ -181,7 +181,7 @@ export default function ServicesSection() {
                 </h3>
 
                 <p className="font-body text-white/80 text-xs sm:text-base leading-relaxed mb-4 sm:mb-6">
-                  Smart WhatsApp and voice assistants that answer customer questions in seconds, share catalogs, and collect lead details 24/7. Your customers get instant replies, and your team stops typing the same messages all day.
+                  WhatsApp and voice assistants that answer questions, share catalogues and collect leads 24/7.
                 </p>
 
                 {/* Interactive Visual Preview: WhatsApp Automation & CRM Pipeline */}
@@ -189,7 +189,7 @@ export default function ServicesSection() {
                   <div className="flex items-center justify-between pb-2.5 sm:pb-3 mb-2.5 sm:mb-3 border-b border-white/10 text-[11px] sm:text-xs font-mono text-white/70">
                     <div className="flex items-center gap-1.5 sm:gap-2">
                       <MessageSquare className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" />
-                      <span className="text-white/90">WhatsApp Concierge Pipeline</span>
+                      <span className="text-white/90">WhatsApp Auto-Reply Flow</span>
                     </div>
                     <div className="flex items-center gap-1 sm:gap-1.5 text-emerald-400 font-semibold">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
@@ -201,7 +201,7 @@ export default function ServicesSection() {
                     <div className="flex items-center justify-between text-white/80 bg-white/[0.03] p-2 sm:p-2.5 rounded-lg border border-white/5">
                       <span className="flex items-center gap-1.5 sm:gap-2">
                         <Bot className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" />
-                        Lead Pre-Qualification
+                        Lead Check
                       </span>
                       <span className="text-emerald-400">English + Hindi</span>
                     </div>
@@ -221,12 +221,12 @@ export default function ServicesSection() {
                     Key Deliverables Included:
                   </p>
                   {[
-                    '24/7 WhatsApp AI Concierge for Instant Customer Enquiries',
-                    'Configured AI Voice Agents for Routine Phone Inquiries',
-                    'Official WhatsApp Cloud API Multi-Step Conversation Flows',
+                    '24/7 WhatsApp AI Assistant for Enquiries',
+                    'AI Voice Agents for Routine Calls',
+                    'Official WhatsApp API Chat Flows',
                     'Automatic Lead Logging to Google Sheets & CRM (Zoho/HubSpot)',
-                    'Bilingual Support (English, Hindi & Hinglish)',
-                    'Strict Guardrails & Seamless Handover to Human Staff',
+                    'Replies in English, Hindi & Hinglish',
+                    'Clear Limits & Handover to Your Staff',
                   ].map((feat) => (
                     <div key={feat} className="flex items-start gap-2 sm:gap-2.5">
                       <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -238,7 +238,7 @@ export default function ServicesSection() {
 
               {/* Service Card CTA */}
               <div className="pt-4 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
-                <span className="text-[11px] sm:text-xs font-mono text-white/60">
+                <span className="text-[11px] sm:text-xs font-mono text-white/70">
                   Fixed Scope • Tested Before Handover
                 </span>
                 <Magnet padding={40} strength={3}>
@@ -262,19 +262,19 @@ export default function ServicesSection() {
               <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div>
-              <h4 className="font-heading font-bold text-base sm:text-xl uppercase text-white">
+              <h3 className="font-heading font-bold text-base sm:text-xl uppercase text-white">
                 Can you combine a custom website with automated AI systems?
-              </h4>
+              </h3>
               <p className="font-body text-white/70 text-xs sm:text-sm mt-0.5 leading-relaxed">
-                Yes. That is where most businesses see the fastest return: a fast website that captures enquiries, connected directly to an automated WhatsApp desk that replies in 30 seconds.
+                Yes. Your website captures the enquiry. WhatsApp replies in 30 seconds.
               </p>
             </div>
           </div>
           <Link
             to="/contact"
-            className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-body font-semibold text-xs sm:text-sm uppercase tracking-wider transition-colors shrink-0 whitespace-nowrap shadow-md w-full md:w-auto"
+            className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-body font-semibold text-xs sm:text-sm uppercase tracking-wider transition-colors shrink-0 whitespace-nowrap shadow-md w-full md:w-auto"
           >
-            <span>Book a Unified Discovery Call</span>
+            <span>Book a Free Call</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

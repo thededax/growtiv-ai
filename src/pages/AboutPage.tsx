@@ -15,8 +15,8 @@ export default function AboutPage() {
   return (
     <>
       <SEO
-        title="About Us — Practical Business Systems & Everyday AI"
-        description="GrowtivAI is a founder-led AI growth and automation partner helping Indian businesses adopt working websites, software, and AI systems with clear scope and tested delivery."
+        title="About Us — Practical Websites & AI"
+        description="Founder-led engineering partner in Bhagalpur serving pan-India. We build clear-scope websites, software, and AI systems with full handover."
         canonicalPath="/about"
       />
 
@@ -55,7 +55,7 @@ export default function AboutPage() {
         {/* Founder Story & Motivation */}
         <div className="p-5 sm:p-10 md:p-12 rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/10 mb-8 sm:mb-16">
           <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold block mb-1.5 sm:mb-2">
-            The Perspective Behind GrowtivAI
+            Our Story
           </span>
           <h2 className="font-heading font-bold text-xl sm:text-3xl uppercase text-white mb-4 sm:mb-6">
             Why We Built GrowtivAI
@@ -63,13 +63,13 @@ export default function AboutPage() {
 
           <div className="space-y-3 sm:space-y-4 font-body text-xs sm:text-base text-white/80 leading-relaxed">
             <p>
-              Most Indian small and medium business owners are inundated with generic sales pitches about &ldquo;AI revolutions&rdquo; and bloated enterprise software suites. Yet on the ground, the reality looks quite different: business owners still spend hours manually typing the same course fees, sending property brochures late at night, or chasing enquiries lost across scattered personal WhatsApp chats.
+              Owners hear about the &ldquo;AI revolution&rdquo;, yet still type course fees and send brochures at night.
             </p>
             <p>
-              Off-the-shelf software tools often end up unused because nobody customizes them to the specific business workflow, and middleman agencies deliver template websites that look decorative but fail to capture customer enquiries.
+              Ready-made software goes unused when it doesn’t fit. Template websites miss enquiries.
             </p>
             <p>
-              GrowtivAI was founded on a simple conviction: <strong>technology is only as good as the practical problem it solves</strong>. We act as an engineering partner, not a middleman. We analyze the actual bottleneck in your customer enquiry or daily workflow, build a tailored website or automated AI system, test it with real scenarios, and hand it over working.
+              We find the problem, build for it, test it and hand it over working.
             </p>
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function AboutPage() {
         <div className="mb-8 sm:mb-16">
           <div className="mb-5 sm:mb-8">
             <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold block mb-1">
-              Structured Engineering
+              Our Process
             </span>
             <h2 className="font-heading font-bold text-xl sm:text-3xl uppercase text-white">
               How We Work With You
@@ -89,28 +89,28 @@ export default function AboutPage() {
             {[
               {
                 step: '01',
-                title: 'Understand the Actual Business Problem',
-                desc: 'We start by identifying where your business loses time, misses enquiries, or struggles with manual coordination—not by pushing pre-packaged tools.',
+                title: 'Understand Your Problem',
+                desc: 'We find where time and enquiries get lost before suggesting tools.',
               },
               {
                 step: '02',
                 title: 'Recommend a Practical Solution',
-                desc: 'We define whether a conversion website, an AI WhatsApp desk, custom software, or a combination is the right starting point for your budget and goals.',
+                desc: 'Website, WhatsApp AI, software or a mix, based on your budget and goals.',
               },
               {
                 step: '03',
                 title: 'Agree on Scope and Expectations',
-                desc: 'Every project receives a clear deliverable roadmap with defined milestones. We promise implementation clarity, not unrealistic overnight sales growth.',
+                desc: 'Clear milestones. No promises of overnight sales.',
               },
               {
                 step: '04',
                 title: 'Build and Test Carefully',
-                desc: 'We engineer the system, connect official APIs, set up strict guardrails against errors, and test realistic customer scenarios.',
+                desc: 'We build, connect official APIs, add safeguards and test.',
               },
               {
                 step: '05',
                 title: 'Provide Complete Handover & Training',
-                desc: 'We hand over full ownership of your code and workflows, record video walkthroughs for your team, and verify everyone is comfortable before final sign-off.',
+                desc: 'You own the code. We record walkthroughs and get your team comfortable before sign-off.',
               },
             ].map((s) => (
               <div
@@ -149,27 +149,27 @@ export default function AboutPage() {
               {
                 icon: Compass,
                 title: 'Practical Value Over Hype',
-                desc: 'We do not sell experimental gimmicks. If a simple form or automated spreadsheet solves your bottleneck better than complex AI, that is what we build.',
+                desc: 'If a form or spreadsheet solves it better than AI, we build that.',
               },
               {
                 icon: ShieldCheck,
                 title: 'Clear, Plain-English Communication',
-                desc: 'We explain how every system works in plain language without hiding behind technical buzzwords or jargon.',
+                desc: 'No technical words.',
               },
               {
                 icon: FileCheck,
-                title: 'Honest Expectations & Zero False Claims',
-                desc: 'We provide realistic timelines and transparent deliverables. We never promise guaranteed revenue spikes or 100% replacement of human workers.',
+                title: 'Honest Expectations',
+                desc: 'Realistic timelines. We never promise guaranteed revenue or a full staff replacement.',
               },
               {
                 icon: Share2,
-                title: 'Systems Designed Around Your Workflows',
-                desc: 'We connect with the tools your team already uses—WhatsApp Business API, Zoho CRM, Google Workspace, and Razorpay—instead of forcing new platforms.',
+                title: 'Built Around Your Tools',
+                desc: 'We work with WhatsApp Business API, Zoho CRM, Google Workspace and Razorpay.',
               },
               {
                 icon: HeartHandshake,
-                title: 'Appropriate Support After Delivery',
-                desc: 'You receive complete documentation, recorded team training, and agreed ongoing monitoring arrangements so you are never left stuck.',
+                title: 'Support After Delivery',
+                desc: 'Documentation, team training and monitoring as agreed.',
               },
             ].map((p, idx) => {
               const Icon = p.icon;
@@ -199,11 +199,11 @@ export default function AboutPage() {
 
         {/* Bottom CTA Banner */}
         <div className="p-5 sm:p-10 md:p-12 rounded-2xl sm:rounded-3xl bg-[#07240f] border border-white/20 text-center shadow-2xl">
-          <h3 className="font-heading font-bold text-2xl sm:text-3xl uppercase tracking-tight text-white mb-3">
+          <h2 className="font-heading font-bold text-2xl sm:text-3xl uppercase tracking-tight text-white mb-3">
             Ready to Build a Working System for Your Business?
-          </h3>
+          </h2>
           <p className="font-body text-white/75 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-6">
-            Book a 30-minute discovery call with our technical architect to discuss your business bottlenecks and identify a practical roadmap.
+            A free 30-minute call with our technical architect.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -212,7 +212,7 @@ export default function AboutPage() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#0B3215] font-heading font-semibold text-xs uppercase tracking-wider hover:bg-neutral-100 transition-all shadow-lg active:scale-95"
             >
               <PhoneCall className="w-4 h-4 text-[#0B3215]" />
-              <span>Book a Discovery Call</span>
+              <span>Book a Free Call</span>
             </Link>
             <Link
               to="/work"

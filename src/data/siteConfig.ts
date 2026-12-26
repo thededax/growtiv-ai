@@ -7,6 +7,7 @@ export interface SiteConfig {
   whatsappNumber: string;
   whatsappDefaultMessage: string;
   bookingCalendarUrl: string; // If left empty, direct contact form is primary
+  supportHours: string;
   domain: string;
   location: string;
   socials: {
@@ -28,12 +29,13 @@ export const SITE_CONFIG: SiteConfig = {
   whatsappDefaultMessage:
     'Hi GrowtivAI, I would like to discuss a custom website or AI automation system for my business.',
   bookingCalendarUrl: '', // Configurable: e.g. 'https://calendly.com/growtivai/discovery-call'
-  domain: 'https://growtivai.com',
+  supportHours: 'Mon–Sat, 10am–7pm IST',
+  domain: 'https://growtivai.vercel.app',
   location: 'Bhagalpur, Bihar & Pan-India',
   socials: {
-    instagram: 'https://www.instagram.com/growtivai?dlrf=NTl5amNhZWZwNXk1',
-    linkedin: 'https://linkedin.com',
-    twitter: 'https://twitter.com',
+    instagram: 'https://www.instagram.com/growtivai',
+    linkedin: '',
+    twitter: '',
   },
 };
 

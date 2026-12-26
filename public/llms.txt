@@ -1,0 +1,21 @@
+# GrowtivAI
+
+> AI growth, custom website, and practical automation partner for Indian businesses based in Bhagalpur, Bihar (serving pan-India).
+
+## Core Pages
+- [Home](https://growtivai.vercel.app/): Overview of custom websites, business software, and AI automation services.
+- [Services](https://growtivai.vercel.app/services): Two growth pillars — Custom Websites & Software, and WhatsApp, Voice & Workflow AI Systems.
+- [Work](https://growtivai.vercel.app/work): Client case studies and live project builds.
+- [About](https://growtivai.vercel.app/about): Founder-led delivery approach and handover model.
+- [Contact](https://growtivai.vercel.app/contact): Discovery call booking and WhatsApp enquiry details.
+
+## Case Studies
+- [Elite Fitness & Zumba](https://growtivai.vercel.app/work/elite-fitness): Gym management platform and QR turnstile check-in system (Bhagalpur).
+- [Urbanity Hair Atelier](https://growtivai.vercel.app/work/urbanity-salon): Editorial salon website and consultation booking (Tilkamanjhi, Bhagalpur).
+- [90ml Drunkyard Cafe](https://growtivai.vercel.app/work/90ml-cafe): Beverage menu, pre-order tray, and table booking hub (Bhagalpur).
+- [Desi Chulha](https://growtivai.vercel.app/work/desi-chulha): Heritage dining website with daily status and WhatsApp table reservations (Bhagalpur).
+
+## Contact
+- Email: growtivai@gmail.com
+- Phone / WhatsApp: +91 92794 83979
+- Instagram: https://www.instagram.com/growtivai

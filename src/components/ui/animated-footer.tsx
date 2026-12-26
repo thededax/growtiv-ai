@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef } from "react";
 
 import gsap from "gsap";
-import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
 /**
@@ -187,8 +186,8 @@ function getScrollParent(node: HTMLElement | null): HTMLElement | null {
 
 export function AnimatedFooter({
   headingLines = ["VengeanceUI"],
-  leftImage = "/animated-footer/hand-left.jpg",
-  rightImage = "/animated-footer/hand-right.jpg",
+  leftImage = "/animated-footer/hand-left.webp",
+  rightImage = "/animated-footer/hand-right.webp",
   background,
   textColor,
   charColor,
@@ -216,12 +215,9 @@ export function AnimatedFooter({
   const animateInRef = useRef<() => void>(() => {});
   const animateOutRef = useRef<() => void>(() => {});
 
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
-
-  const cc = charColor ?? (isDark ? "#803500" : "#e6b093");
+  const cc = charColor ?? "#803500";
   const hc = hoverColor ?? "#ff6a00";
-  const hcc = hoverCharColor ?? (isDark ? "#0f0f0f" : "#ffffff");
+  const hcc = hoverCharColor ?? "#0f0f0f";
 
   // Live-tunable values read inside the animation loop, so tweaking a color or
   // the parallax strength never tears down and rebuilds the ASCII scene.
@@ -307,8 +303,13 @@ export function AnimatedFooter({
       image.src = src;
       if (image.complete && image.naturalWidth) init();
     };
-    loadHand(leftImage, leftCanvasRef.current!, 1);
-    loadHand(rightImage, rightCanvasRef.current!, -1);
+    let handsLoaded = false;
+    const ensureHandsLoaded = () => {
+      if (handsLoaded) return;
+      handsLoaded = true;
+      loadHand(leftImage, leftCanvasRef.current!, 1);
+      loadHand(rightImage, rightCanvasRef.current!, -1);
+    };
 
     const renderHand = (hand: Hand, now: number) => {
       const { ctx, cellList, cellSize: cs, baselineOffset, columns: cols, rows } = hand;
@@ -366,11 +367,16 @@ export function AnimatedFooter({
       pointer.y = ((event.clientY - rect.top) / h - 0.5) * strength * 2;
       for (const hand of hands) hoverHand(hand, event.clientX, event.clientY);
     };
-    window.addEventListener("mousemove", onMouseMove);
+    let isNearViewport = false;
+    let mouseBound = false;
 
     // ── Unified render loop: ASCII + parallax + reveal curtain ───────────
     let rafId = 0;
     const frame = () => {
+      if (!isNearViewport) {
+        rafId = 0;
+        return;
+      }
       const now = Date.now();
       for (const hand of hands) renderHand(hand, now);
 
@@ -390,7 +396,46 @@ export function AnimatedFooter({
 
       rafId = requestAnimationFrame(frame);
     };
-    rafId = requestAnimationFrame(frame);
+
+    const startLoop = () => {
+      if (isNearViewport) return;
+      isNearViewport = true;
+      ensureHandsLoaded();
+      if (!mouseBound) {
+        window.addEventListener("mousemove", onMouseMove);
+        mouseBound = true;
+      }
+      if (!rafId) rafId = requestAnimationFrame(frame);
+    };
+
+    const stopLoop = () => {
+      if (!isNearViewport) return;
+      isNearViewport = false;
+      if (mouseBound) {
+        window.removeEventListener("mousemove", onMouseMove);
+        mouseBound = false;
+      }
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    let nearObserver: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      nearObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) startLoop();
+            else stopLoop();
+          }
+        },
+        { root: getScrollParent(root), rootMargin: "400px 0px" },
+      );
+      nearObserver.observe(root);
+    } else {
+      startLoop();
+    }
 
     // ── Reveal (chars + curtain) ─────────────────────────
     const chars = gsap.utils.toArray<HTMLElement>(root.querySelectorAll("[data-af-char]"));
@@ -466,8 +511,8 @@ export function AnimatedFooter({
 
     // ── Cleanup ──────────────────────────────────────────────────────────
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("mousemove", onMouseMove);
+      stopLoop();
+      nearObserver?.disconnect();
       observer?.disconnect();
       gsap.killTweensOf([curtain, ...chars]);
     };
@@ -506,14 +551,14 @@ export function AnimatedFooter({
           className="relative w-2/5 min-w-[120px] sm:min-w-[200px] will-change-transform"
           style={{ transform: `translateX(-${offEdge}%)` }}
         >
-          <canvas ref={leftCanvasRef} className="block h-auto w-full" />
+          <canvas ref={leftCanvasRef} width={400} height={400} className="block h-auto w-full" />
         </div>
         <div
           ref={rightWrapRef}
           className="relative w-2/5 min-w-[120px] sm:min-w-[200px] will-change-transform"
           style={{ transform: `translateX(${offEdge}%)` }}
         >
-          <canvas ref={rightCanvasRef} className="block h-auto w-full" />
+          <canvas ref={rightCanvasRef} width={400} height={400} className="block h-auto w-full" />
         </div>
       </div>
 
@@ -523,12 +568,12 @@ export function AnimatedFooter({
       {/* Display headings */}
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-center gap-4 p-4 sm:p-8">
         {headingLines.map((word, wi) => (
-          <h2
+          <p
             key={`${word}-${wi}`}
-            aria-label={word}
             className="overflow-hidden font-medium leading-none tracking-tight pb-[0.15em] -mb-[0.15em]"
             style={{ fontSize: "clamp(1.75rem, 12cqw, 11rem)" }}
           >
+            <span className="sr-only">{word}</span>
             {Array.from(word).map((ch, ci) => (
               <span
                 key={ci}
@@ -539,7 +584,7 @@ export function AnimatedFooter({
                 {ch === " " ? " " : ch}
               </span>
             ))}
-          </h2>
+          </p>
         ))}
       </div>
     </footer>

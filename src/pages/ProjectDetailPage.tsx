@@ -1,4 +1,4 @@
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { 
   ArrowLeft, 
   ArrowRight, 
@@ -9,27 +9,43 @@ import {
   Bot, 
   Layers,
   Gauge,
-  ExternalLink
+  ExternalLink,
+  Cpu,
+  Clock,
+  Dumbbell
 } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import SEO from '../components/SEO';
+import NotFoundPage from './NotFoundPage';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const project = PROJECTS.find((p) => p.slug === slug);
 
   if (!project) {
-    return <Navigate to="/work" replace />;
+    return <NotFoundPage />;
   }
 
-  const isWebsite = project.category === 'websites-software';
+  const getCategoryIcon = () => {
+    switch (project.category) {
+      case 'fitness-wellness':
+        return <Dumbbell className="w-3 h-3 text-emerald-400" />;
+      case 'salons-wellness':
+        return <Sparkles className="w-3 h-3 text-emerald-400" />;
+      case 'cafes-dining':
+        return <Globe className="w-3 h-3 text-emerald-400" />;
+      default:
+        return <Bot className="w-3 h-3 text-emerald-400" />;
+    }
+  };
 
   return (
     <>
       <SEO
-        title={`${project.title} — Case Study & Project Breakdown`}
-        description={project.summary}
+        title={project.seoTitle}
+        description={project.seoDescription}
         canonicalPath={`/work/${project.slug}`}
+        ogImage={project.images.hero}
       />
 
       <div className="w-full pt-24 sm:pt-32 md:pt-36 pb-12 sm:pb-24 px-4 sm:px-8 md:px-12 max-w-6xl mx-auto">
@@ -43,7 +59,7 @@ export default function ProjectDetailPage() {
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to All Work</span>
           </Link>
-          <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-mono text-white/50 uppercase">
+          <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-mono text-white/70 uppercase">
             <span>Project {project.number}</span>
             <span>•</span>
             <span className="text-emerald-300">{project.projectType}</span>
@@ -54,10 +70,10 @@ export default function ProjectDetailPage() {
         <div className="max-w-4xl mb-8 sm:mb-12">
           <div className="flex flex-wrap items-center gap-2 mb-3 sm:mb-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono uppercase tracking-wider">
-              {isWebsite ? <Globe className="w-3 h-3 text-emerald-400" /> : <Bot className="w-3 h-3 text-emerald-400" />}
+              {getCategoryIcon()}
               <span>{project.badge}</span>
             </span>
-            <span className="text-white/40">•</span>
+            <span className="text-white/70">•</span>
             <span className="text-xs font-body text-white/70">
               Industry: <strong className="text-white font-medium">{project.industry}</strong>
             </span>
@@ -91,6 +107,8 @@ export default function ProjectDetailPage() {
           <img
             src={project.images.hero}
             alt={project.title}
+            width={project.heroDimensions.width}
+            height={project.heroDimensions.height}
             className="w-full h-auto max-h-[420px] sm:max-h-[560px] object-cover"
           />
         </div>
@@ -174,10 +192,121 @@ export default function ProjectDetailPage() {
           </div>
         </div>
 
-        {/* Gallery Preview Images */}
-        {project.images.gallery && project.images.gallery.length > 0 && (
+        {/* Comprehensive System Walkthrough (When provided) */}
+        {project.images.walkthrough && project.images.walkthrough.length > 0 && (
+          <div className="mb-12 sm:mb-20">
+            <div className="max-w-3xl mb-8 sm:mb-12">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono uppercase tracking-wider mb-3">
+                <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                <span>In-Depth Operational Breakdown</span>
+              </div>
+              <h2 className="font-heading font-bold text-2xl sm:text-4xl uppercase text-white tracking-tight mb-3">
+                How This System Operates & Protects Business Revenue
+              </h2>
+              <p className="font-body text-white/80 text-sm sm:text-base leading-relaxed">
+                A detailed look at the core interfaces built to streamline front-desk operations, automate touchless attendance tracking, and save the business owner hours of daily manual effort.
+              </p>
+            </div>
+
+            <div className="space-y-10 sm:space-y-16">
+              {project.images.walkthrough.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-2xl sm:rounded-3xl bg-[#0B3215]/50 border border-white/15 overflow-hidden shadow-2xl hover:border-emerald-500/40 transition-all duration-300"
+                >
+                  {/* Card Header Bar */}
+                  <div className="px-5 sm:px-8 py-3.5 sm:py-4 bg-white/[0.03] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-xs uppercase tracking-wider font-semibold border border-emerald-500/30">
+                        {item.stepNumber}
+                      </span>
+                      <span className="text-white/70">•</span>
+                      <span className="text-xs font-mono uppercase tracking-wider text-white/80">
+                        {item.badge}
+                      </span>
+                    </div>
+                    <span className="text-xs font-mono text-emerald-400 uppercase tracking-widest hidden sm:inline-block">
+                      System Module
+                    </span>
+                  </div>
+
+                  {/* High-Res System Screenshot Frame */}
+                  <div className="relative bg-black/70 p-2 sm:p-4 border-b border-white/10">
+                    <div className="rounded-xl overflow-hidden border border-white/15 shadow-inner bg-neutral-950">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        width={item.width}
+                        height={item.height}
+                        loading="lazy"
+                        className="w-full h-auto object-cover"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Detailed Explanations & Business Impact */}
+                  <div className="p-5 sm:p-8 md:p-10 space-y-6">
+                    <div>
+                      <h3 className="font-heading font-bold text-xl sm:text-2xl md:text-3xl uppercase text-white tracking-tight mb-3">
+                        {item.title}
+                      </h3>
+                      <p className="font-body text-white/85 text-xs sm:text-base leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    {/* 2-Column Insight Box */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 pt-1">
+                      {/* How It Works Under The Hood */}
+                      <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-white/[0.03] border border-white/10">
+                        <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase tracking-wider font-bold mb-2.5">
+                          <Cpu className="w-4 h-4 text-emerald-400 shrink-0" />
+                          <span>How The System Works</span>
+                        </div>
+                        <p className="font-body text-xs sm:text-sm text-white/80 leading-relaxed">
+                          {item.howItWorks}
+                        </p>
+                      </div>
+
+                      {/* Business Value & Time Saved */}
+                      <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-emerald-950/40 border border-emerald-500/25">
+                        <div className="flex items-center gap-2 text-emerald-300 font-mono text-xs uppercase tracking-wider font-bold mb-2.5">
+                          <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
+                          <span>Owner Impact & Time Saved</span>
+                        </div>
+                        <p className="font-body text-xs sm:text-sm text-white/80 leading-relaxed">
+                          {item.businessBenefit}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Feature Bullets */}
+                    {item.keyFeatures && item.keyFeatures.length > 0 && (
+                      <div className="pt-2">
+                        <h4 className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-white/70 font-semibold mb-3">
+                          Key Operational Capabilities
+                        </h4>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          {item.keyFeatures.map((feat, fIdx) => (
+                            <div key={fIdx} className="flex items-start gap-2 text-xs sm:text-sm text-white/75">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                              <span>{feat}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Gallery Preview Images (for projects without walkthrough) */}
+        {!project.images.walkthrough && project.images.gallery && project.images.gallery.length > 0 && (
           <div className="mb-8 sm:mb-16">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-white/50 font-bold mb-3 sm:mb-4">
+            <h3 className="text-xs font-mono uppercase tracking-widest text-white/70 font-bold mb-3 sm:mb-4">
               Interactive System Previews
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -186,6 +315,8 @@ export default function ProjectDetailPage() {
                   <img
                     src={imgUrl}
                     alt={`${project.title} screenshot ${idx + 1}`}
+                    width={project.galleryDimensions[idx]?.width}
+                    height={project.galleryDimensions[idx]?.height}
                     loading="lazy"
                     className="w-full h-auto object-cover"
                   />

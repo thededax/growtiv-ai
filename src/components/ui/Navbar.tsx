@@ -73,6 +73,8 @@ export default function Navbar() {
               <img
                 src="/logo-mark-white.png"
                 alt="GrowtivAI"
+                width={24}
+                height={20}
                 className="w-5 h-5 sm:w-6 sm:h-6 object-contain transition-transform group-hover:scale-105"
               />
               <span className="font-heading font-bold text-xs sm:text-sm tracking-wider uppercase text-white">
@@ -146,7 +148,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-white/60 hover:text-white p-1 text-xs uppercase font-mono"
+                className="text-white/70 hover:text-white p-1 text-xs uppercase font-mono"
               >
                 Close ✕
               </button>
@@ -165,7 +167,7 @@ export default function Navbar() {
                 }
               >
                 <span>{item.label}</span>
-                <span className="text-xs text-white/40">→</span>
+                <span className="text-xs text-white/70">→</span>
               </NavLink>
             ))}
 

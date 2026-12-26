@@ -27,12 +27,12 @@ export default function ProjectsSection() {
             Our Work
           </h2>
           <p className="font-body text-white/80 text-xs sm:text-base md:text-lg mt-2.5 sm:mt-4 leading-relaxed">
-            Real custom websites and digital systems built for growing businesses.
+            Built for growing businesses.
           </p>
         </div>
 
-        {/* 3 Real Client Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
+        {/* Real Client Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
           {PROJECTS.map((project) => (
             <div
               key={project.slug}
@@ -44,6 +44,8 @@ export default function ProjectsSection() {
                   <img
                     src={project.images.hero}
                     alt={project.title}
+                    width={project.heroDimensions.width}
+                    height={project.heroDimensions.height}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -80,6 +82,7 @@ export default function ProjectsSection() {
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Live Link: ${project.title}`}
                   className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-[#07240f] border border-emerald-500/30 font-heading font-bold text-xs uppercase tracking-wider transition-all duration-200 active:scale-95"
                 >
                   <span>Live Link</span>
@@ -88,6 +91,7 @@ export default function ProjectsSection() {
 
                 <Link
                   to={`/work/${project.slug}`}
+                  aria-label={`Details: ${project.title}`}
                   className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold uppercase tracking-wider text-white/70 hover:text-white transition-colors"
                 >
                   <span>Details</span>

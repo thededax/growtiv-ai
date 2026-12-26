@@ -2,7 +2,9 @@ import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 /**
  * Applies the scroll-triggered card stacking animation exclusively to the three approved sections:
@@ -12,9 +14,14 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export default function useSectionStacking(mainRef: React.RefObject<HTMLElement>) {
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+
     // Check prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion || !mainRef.current) return;
+
+    let ctx: gsap.Context | null = null;
+    const handleResize = () => ScrollTrigger.refresh();
 
     const initTimer = setTimeout(() => {
       if (!mainRef.current) return;
@@ -22,7 +29,7 @@ export default function useSectionStacking(mainRef: React.RefObject<HTMLElement>
       // Exactly the three approved sections
       const targetSelectors = ['#problems', '#process', '#contact'];
 
-      const ctx = gsap.context(() => {
+      ctx = gsap.context(() => {
         targetSelectors.forEach((selector, idx) => {
           const section = mainRef.current?.querySelector<HTMLElement>(selector);
           if (!section) return;
@@ -68,21 +75,13 @@ export default function useSectionStacking(mainRef: React.RefObject<HTMLElement>
       }, mainRef);
 
       ScrollTrigger.refresh();
-
-      const handleResize = () => ScrollTrigger.refresh();
       window.addEventListener('resize', handleResize);
-
-      const preloaderTimer = setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 5000);
-
-      return () => {
-        window.removeEventListener('resize', handleResize);
-        clearTimeout(preloaderTimer);
-        ctx.revert();
-      };
     }, 200);
 
-    return () => clearTimeout(initTimer);
+    return () => {
+      clearTimeout(initTimer);
+      window.removeEventListener('resize', handleResize);
+      ctx?.revert();
+    };
   }, [mainRef]);
 }

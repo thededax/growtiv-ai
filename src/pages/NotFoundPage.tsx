@@ -8,7 +8,7 @@ export default function NotFoundPage() {
       <SEO
         title="Page Not Found (404)"
         description="The page you are looking for does not exist. Explore GrowtivAI services or return to the homepage."
-        canonicalPath="/404"
+        noindex={true}
       />
 
       <div className="w-full min-h-[60vh] sm:min-h-[70vh] flex items-center justify-center px-4 sm:px-8 py-20 sm:py-32 text-center">

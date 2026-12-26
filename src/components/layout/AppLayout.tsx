@@ -2,14 +2,10 @@ import { Outlet } from 'react-router-dom';
 import Navbar from '../ui/Navbar';
 import FooterSection from '../../sections/FooterSection';
 import ScrollToTopAndHash from '../ScrollToTopAndHash';
-import CinematicPreloader from '../CinematicPreloader';
 
 export default function AppLayout() {
   return (
     <div className="min-h-screen bg-[#0B3215] text-white flex flex-col selection:bg-emerald-500/20 selection:text-white">
-      {/* Brand Cinematic Preloader */}
-      <CinematicPreloader />
-
       {/* Synchronizes scroll to top or anchor with header offset */}
       <ScrollToTopAndHash />
 

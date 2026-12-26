@@ -33,12 +33,12 @@ const STEPS: TimelineStep[] = [
     number: '01',
     phase: '01. Discovery',
     duration: 'Step 1',
-    title: 'Understand Your Everyday Bottlenecks',
+    title: 'Find What’s Costing You',
     description:
-      'We start with a practical discovery session to understand where your business loses time, misses customer calls, or repeatedly types answers. We identify whether a custom website, WhatsApp agent, or both will give you the fastest return.',
-    deliverables: ['Enquiry Bottleneck Audit', 'Existing Tools Inventory', 'System Requirements Blueprint'],
+      'We find where you lose time and leads, then suggest a website, WhatsApp agent or both.',
+    deliverables: ['Enquiry Check', 'Current Tools List', 'Requirements List'],
     icon: Compass,
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+    image: '/timeline/step-01.webp',
     badge: 'Discovery Phase',
     stats: { label: 'Deliverable', value: 'System Audit' },
   },
@@ -46,40 +46,40 @@ const STEPS: TimelineStep[] = [
     number: '02',
     phase: '02. Planning',
     duration: 'Step 2',
-    title: 'Map Out Clear Scope & Milestones',
+    title: 'Agree on Scope and Milestones',
     description:
-      'We draft a concrete blueprint: page structure, user conversion funnels, WhatsApp conversation flows, and CRM connections (Zoho/Sheets). You approve the fixed milestone roadmap before any code is written.',
-    deliverables: ['Fixed Milestone Scope', 'Conversation Flow Map', 'API & Integration Spec'],
+      'We plan pages, chats and CRM links (Zoho/Sheets). You approve milestones before we code.',
+    deliverables: ['Fixed Milestone Scope', 'WhatsApp Chat Plan', 'Tool Connection Plan'],
     icon: Cpu,
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+    image: '/timeline/step-02.webp',
     badge: 'Fixed Roadmap',
-    stats: { label: 'Scope', value: '100% Transparent' },
+    stats: { label: 'Scope', value: 'Agreed Upfront' },
   },
   {
     number: '03',
     phase: '03. Build',
     duration: 'Step 3',
-    title: 'Engineer the Website or AI System',
+    title: 'Build Your Website or AI System',
     description:
-      'We build your custom website or train your AI agents in a private staging environment. We connect official WhatsApp Cloud APIs, Google Sheets, CRMs, and payment gateways cleanly and securely.',
-    deliverables: ['Mobile-First Frontend', 'Trained AI Conversation Logic', 'Secure CRM & WhatsApp Sync'],
+      'We build privately, then securely connect WhatsApp Cloud API, Sheets, CRM and payments.',
+    deliverables: ['Mobile-First Pages', 'Trained AI Replies', 'Secure CRM & WhatsApp Sync'],
     icon: Code2,
-    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
-    badge: 'Private Staging',
-    stats: { label: 'Architecture', value: 'Production-Grade' },
+    image: '/timeline/step-03.webp',
+    badge: 'Private Preview',
+    stats: { label: 'Build', value: 'Live-Ready' },
   },
   {
     number: '04',
     phase: '04. Testing',
     duration: 'Step 4',
-    title: 'Test with Real Customer Scenarios',
+    title: 'Test Like a Customer',
     description:
-      'Before launch, we stress-test everything: mobile speed across devices, edge-case WhatsApp questions, instant lead logging, and smooth fallback to human staff when complex questions arise.',
-    deliverables: ['Multi-Device Speed Audit', 'Strict AI Safety Guardrails', 'Live End-to-End Test Run'],
+      'We test speed, tricky questions, lead saving and staff handover.',
+    deliverables: ['Device Speed Test', 'AI Safety Limits', 'Full Live Test Run'],
     icon: ShieldCheck,
-    image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80',
-    badge: 'Rigorous Testing',
-    stats: { label: 'Testing', value: '100% Verified' },
+    image: '/timeline/step-04.webp',
+    badge: 'Testing',
+    stats: { label: 'Testing', value: 'Before Launch' },
   },
   {
     number: '05',
@@ -87,10 +87,10 @@ const STEPS: TimelineStep[] = [
     duration: 'Step 5',
     title: 'Launch, Staff Training & Handover',
     description:
-      'We deploy the system to live traffic, record step-by-step video tutorials for your team, and hand over full ownership of all accounts and code. We provide ongoing support so you’re never left stuck.',
-    deliverables: ['Live Production Deployment', 'Step-by-Step Video Walkthrough', 'Agreed Ongoing Support'],
+      'We go live, record video tutorials and hand over accounts and code. Ongoing support included.',
+    deliverables: ['Go Live', 'Step-by-Step Video Walkthrough', 'Agreed Ongoing Support'],
     icon: Rocket,
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+    image: '/timeline/step-05.webp',
     badge: 'Complete Ownership',
     stats: { label: 'Ownership', value: '100% Yours' },
   },
@@ -232,7 +232,7 @@ export default function HowItWorksTimeline() {
                           {step.badge}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-[11px] font-mono text-white/60">
+                      <div className="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-[11px] font-mono text-white/70">
                         <Activity className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-emerald-400 animate-pulse" />
                         <span>{step.stats.label}:</span>
                         <span className="text-white font-semibold">{step.stats.value}</span>
@@ -244,6 +244,8 @@ export default function HowItWorksTimeline() {
                       <img
                         src={step.image}
                         alt={step.title}
+                        width={800}
+                        height={533}
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 brightness-[0.88] group-hover:brightness-100"
                         loading="lazy"
                       />
@@ -254,7 +256,7 @@ export default function HowItWorksTimeline() {
                         <div className="flex items-center gap-1.5 sm:gap-2">
                           <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" />
                           <span className="text-[11px] sm:text-xs font-heading font-medium text-white tracking-wide">
-                            Milestone Verification
+                            Milestone Check
                           </span>
                         </div>
                         <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-emerald-300 bg-white/10 px-1.5 py-0.5 rounded">
@@ -289,11 +291,11 @@ export default function HowItWorksTimeline() {
           </div>
 
           <h3 className="font-heading font-bold text-lg sm:text-3xl md:text-4xl uppercase tracking-tight max-w-xl">
-            Ready to fix your business bottlenecks with complete clarity?
+            Want to stop losing enquiries?
           </h3>
 
           <p className="font-body text-white/75 text-xs sm:text-base max-w-lg leading-relaxed">
-            Book a free 30-minute discovery call. We’ll look at your enquiry flow and give you an honest, practical recommendation.
+            A free 30-minute call with an honest recommendation.
           </p>
 
           <Magnet padding={50} strength={3.5} className="inline-block w-full sm:w-auto">
@@ -301,7 +303,7 @@ export default function HowItWorksTimeline() {
               href="#contact"
               className="inline-flex items-center justify-center gap-2 sm:gap-3 px-6 py-3 sm:px-8 sm:py-4 rounded-full bg-white text-[#0B3215] font-body font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-neutral-100 transition-all duration-300 shadow-xl active:scale-95 w-full sm:w-auto text-center"
             >
-              <span>Book a Discovery Call</span>
+              <span>Book a Free Call</span>
               <ArrowRight className="w-4 h-4 text-[#0B3215]" />
             </a>
           </Magnet>

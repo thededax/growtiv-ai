@@ -11,8 +11,9 @@ export default function ProcessSection() {
         <div className="text-center mb-8 sm:mb-16 md:mb-20">
           <div className="mb-2 sm:mb-3">
             <ShinyText
-              text="PREDICTABLE EXECUTION • ZERO GUESSWORK"
+              text="FROM FIRST CALL TO LAUNCH"
               speed={3.5}
+              variant="dark"
               className="font-body font-semibold uppercase tracking-widest text-[11px] sm:text-sm text-emerald-800"
             />
           </div>
@@ -24,7 +25,7 @@ export default function ProcessSection() {
             How We Work
           </h2>
           <p className="font-body text-[#0B3215]/75 max-w-2xl mx-auto mt-2.5 sm:mt-4 text-xs sm:text-base md:text-lg leading-relaxed">
-            A clear 5-step engineering process with zero guesswork. You inspect and test working deliverables at every milestone before going live.
+            Five steps. You test the work at every milestone.
           </p>
         </div>
 
