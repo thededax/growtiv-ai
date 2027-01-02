@@ -8,7 +8,8 @@ import {
   CheckCircle2, 
   ExternalLink,
   Layers,
-  Dumbbell
+  Dumbbell,
+  Wrench
 } from 'lucide-react';
 import { PROJECTS, ProjectCategory } from '../data/projects';
 import SEO from '../components/SEO';
@@ -20,6 +21,7 @@ const FILTER_TABS: { id: FilterCategory; label: string; icon?: React.ComponentTy
   { id: 'fitness-wellness', label: 'Gym & Fitness', icon: Dumbbell },
   { id: 'salons-wellness', label: 'Salons & Luxury', icon: Sparkles },
   { id: 'cafes-dining', label: 'Cafes & Dining', icon: Globe },
+  { id: 'websites-software', label: 'Auto & Web', icon: Wrench },
 ];
 
 const VALID_FILTER_CATEGORIES: FilterCategory[] = [
@@ -27,6 +29,7 @@ const VALID_FILTER_CATEGORIES: FilterCategory[] = [
   'fitness-wellness',
   'salons-wellness',
   'cafes-dining',
+  'websites-software',
 ];
 
 function normalizeFilter(val: string | null): FilterCategory {
@@ -64,7 +67,7 @@ export default function WorkPage() {
     <>
       <SEO
         title="Client Work: Websites & Digital Systems"
-        description="Explore live client projects built by GrowtivAI: Elite Fitness & Zumba, Urbanity Hair Atelier, 90ml Drunkyard Cafe, and Desi Chulha."
+        description="Explore live client projects built by GrowtivAI: Elite Fitness & Zumba, Urbanity Hair Atelier, 90ml Drunkyard Cafe, Desi Chulha, Badal's Automobile, Studio Keshri, Parchar India, and Heppyz Unisex Salon."
         canonicalPath="/work"
       />
 

@@ -41,6 +41,7 @@ export interface ProjectItem {
   demoUrl: string;
   relatedServiceAnchor: string;
   clientContext?: string;
+  workPageOnly?: boolean;
 }
 
 export const PROJECTS: ProjectItem[] = [
@@ -349,5 +350,197 @@ export const PROJECTS: ProjectItem[] = [
     demoUrl: 'https://desi-chulha-three.vercel.app/',
     relatedServiceAnchor: '/services#custom-website-software',
     clientContext: 'Authentic wood-fired and clay-oven heritage restaurant in Bhagalpur.',
+  },
+  {
+    slug: 'badal-automobile',
+    number: '05',
+    title: "Badal's Automobile",
+    seoTitle: "Badal's Automobile Case Study",
+    seoDescription:
+      "Service booking website and digital workshop showcase built for Badal's Automobile in Bhagalpur — established 1979 with 50K+ happy customers.",
+    category: 'websites-software',
+    projectType: 'Client Project',
+    badge: 'Auto Workshop & Service Booking',
+    industry: 'Automotive Diagnostics, Servicing & Repair',
+    summary:
+      "Service booking website for Bhagalpur's #1 auto workshop (Est. 1979), built with instant Call Now, Book a Service, and WhatsApp lead flows.",
+    problem:
+      'With over 45 years of workshop reputation and 50K+ customers served, car owners still needed a modern digital front door to explore services, check trust credentials, and book servicing or diagnostics instantly from mobile.',
+    solution:
+      'Designed and deployed a high-contrast, dark-mode automotive web experience showcasing Badal’s 45+ year heritage, 4.9 Google rating, 15+ expert mechanics, service gallery, and one-tap Call Now, Book a Service, and WhatsApp Us actions.',
+    deliverables: [
+      'High-Contrast Dark Automotive Landing Experience',
+      'Direct Book a Service & WhatsApp Lead Capture',
+      'One-Tap Call Now & Floating WhatsApp Concierge',
+      'Workshop Gallery, Services, About & Contact Navigation',
+      'Trust & Heritage Stats Showcase (Est. 1979, 50K+ Customers, 4.9 Rating)',
+    ],
+    metrics: [
+      'Est. 1979 Heritage Showcase',
+      '50K+ Happy Customers',
+      '4.9 Google Rating Featured',
+      '1-Tap Call & WhatsApp Booking',
+    ],
+    features: [
+      'Prominent "Book a Service" and "WhatsApp Us" hero CTAs for immediate appointment capture',
+      'Sticky header navigation with Services, Gallery, About, Contact, and Call Now button',
+      'Live trust metrics highlighting 1979 founding, 50K+ customers, 4.9 rating, and 15+ mechanics',
+      'Floating WhatsApp quick-chat action accessible across every section on mobile and desktop',
+    ],
+    heroDimensions: { width: 1024, height: 534 },
+    galleryDimensions: [{ width: 1024, height: 534 }],
+    images: {
+      hero: '/work/badal-automobile.webp',
+      gallery: ['/work/badal-automobile.webp'],
+    },
+    demoUrl: 'https://badalautomobile.netlify.app/',
+    relatedServiceAnchor: '/services#custom-website-software',
+    clientContext:
+      "Bhagalpur's #1 multi-brand auto workshop established in 1979, offering expert mechanics and state-of-the-art diagnostics.",
+    workPageOnly: true,
+  },
+  {
+    slug: 'studio-keshri',
+    number: '06',
+    title: 'Studio Keshri',
+    seoTitle: 'Studio Keshri Case Study',
+    seoDescription:
+      'Heritage wedding photography, portfolio, and photo restoration website built for Studio Keshri in Khalifabagh, Bhagalpur (Est. 1965).',
+    category: 'websites-software',
+    projectType: 'Client Project',
+    badge: 'Heritage Photography Studio',
+    industry: 'Wedding Photography, Prints & Restoration',
+    summary:
+      'Editorial portfolio and enquiry website for Studio Keshri in Khalifabagh, Bhagalpur — capturing memories since 1965 across weddings, passport prints, and photo restoration.',
+    problem:
+      'A legacy studio established in 1965 needed a timeless digital showcase that matched its multi-decade craft while making it effortless for families and couples to browse portfolios and submit wedding or restoration enquiries.',
+    solution:
+      'Crafted an editorial, heritage-inspired website pairing bilingual branding (स्टूडियो केशरी • 1965) with dedicated Weddings, Portfolio, Services, About, and Contact sections, instant Enquire CTAs, and floating WhatsApp support.',
+    deliverables: [
+      'Heritage Editorial Hero & Bilingual Brand Presentation',
+      'Weddings, Portfolio & Services Showcase Navigation',
+      'Direct Enquire & View Portfolio Hero Actions',
+      'Floating WhatsApp Quick-Enquiry Integration',
+      'Fast-Loading High-Resolution Visual Pipeline',
+    ],
+    metrics: [
+      'Est. 1965 Legacy Brand',
+      'Weddings & Prints Showcase',
+      'Instant WhatsApp Enquiries',
+      'Editorial Mobile-First Design',
+    ],
+    features: [
+      'Clear navigation across Weddings, Portfolio, Services, About, and Contact sections',
+      'High-visibility "Enquire" and "View Portfolio" hero CTAs for rapid client conversion',
+      'Bilingual Hindi/English heritage identity highlighting Khalifabagh, Bhagalpur since 1965',
+      'One-tap floating WhatsApp enquiry button accessible across desktop and mobile',
+    ],
+    heroDimensions: { width: 1024, height: 537 },
+    galleryDimensions: [{ width: 1024, height: 537 }],
+    images: {
+      hero: '/work/studio-keshri.webp',
+      gallery: ['/work/studio-keshri.webp'],
+    },
+    demoUrl: 'https://studio-keshri.growtivai.workers.dev/',
+    relatedServiceAnchor: '/services#custom-website-software',
+    clientContext:
+      'Legacy photography studio in Khalifabagh, Bhagalpur (Est. 1965) specializing in weddings, passport prints, and photo restoration.',
+    workPageOnly: true,
+  },
+  {
+    slug: 'parchar-india',
+    number: '07',
+    title: 'Parchar India',
+    seoTitle: 'Parchar India Case Study',
+    seoDescription:
+      'Story-first branding, film studio, and AI marketing showcase website built for Parchar India — featuring films for Tanishq, Helios & Taneira.',
+    category: 'websites-software',
+    projectType: 'Client Project',
+    badge: 'Branding & Film Studio',
+    industry: 'Brand Storytelling, Commercial Films & AI Marketing',
+    summary:
+      'Story-first branding and film studio website for Parchar India — turning the real craft behind Indian businesses into films, brand stories, and practical AI marketing.',
+    problem:
+      'A creative studio with standout film credits needed a memorable, editorial website that communicates its storytelling craft, showcases its reel portfolio upfront, and drives direct founder discovery calls.',
+    solution:
+      'Built a warm, craft-inspired web experience pairing serif typography and archival notebook imagery with clear Services, Portfolio, About, and Contact navigation, "Start Your Story" and "Watch Our 22 Reels" CTAs, and direct WhatsApp outreach.',
+    deliverables: [
+      'Craft-Inspired Editorial Hero & Brand Narrative',
+      'Portfolio & 22-Reel Showcase Entry Flow',
+      'Direct "Start Your Story" 30-Min Discovery CTA',
+      'Trust Proof Strip (Films for Tanishq, Helios & Taneira)',
+      'Persistent WhatsApp Quick-Chat Integration',
+    ],
+    metrics: [
+      '22 Reels Showcase Featured',
+      'Direct Founder Consultation Flow',
+      'Tanishq, Helios & Taneira Credits',
+      'Editorial Story-First Design',
+    ],
+    features: [
+      'Dual hero CTAs for "Start Your Story" (free 30-min founder call) and "Watch Our 22 Reels"',
+      'Editorial header linking Home, Services, Portfolio, About, and Contact with sticky action button',
+      'Social proof highlight noting films crafted for Tanishq, Helios, and Taneira',
+      'Floating WhatsApp widget for immediate prospect enquiries on desktop and mobile',
+    ],
+    heroDimensions: { width: 1024, height: 537 },
+    galleryDimensions: [{ width: 1024, height: 537 }],
+    images: {
+      hero: '/work/parchar-india.webp',
+      gallery: ['/work/parchar-india.webp'],
+    },
+    demoUrl: 'https://parcharindia.com/',
+    relatedServiceAnchor: '/services#custom-website-software',
+    clientContext:
+      'Story-first branding and commercial film studio helping Indian businesses grow through brand stories, films, and practical AI marketing.',
+    workPageOnly: true,
+  },
+  {
+    slug: 'heppyz-salon',
+    number: '08',
+    title: 'Heppyz Unisex Salon',
+    seoTitle: 'Heppyz Unisex Salon Case Study',
+    seoDescription:
+      'Rate card, combos, lookbook, and slot booking website built for Heppyz Unisex Salon in Khanjarpur, Bhagalpur — serving men and women.',
+    category: 'salons-wellness',
+    projectType: 'Client Project',
+    badge: 'Unisex Salon & Slot Booking',
+    industry: 'Men & Women Grooming, Haircuts & Styling',
+    summary:
+      'Booking and rate card website for Heppyz Unisex Salon in Khanjarpur, Bhagalpur — featuring clean service menus, combos, lookbook, and instant WhatsApp slot booking.',
+    problem:
+      'Walk-in clients and local customers frequently messaged asking for haircut rates, combo offers, and open time slots, creating unnecessary back-and-forth before booking.',
+    solution:
+      'Built a clean, dark-emerald unisex salon website with transparent Rate Card, Combos, and Lookbook sections, a service selection tray, direct "Book a Slot" CTAs, and floating WhatsApp booking support.',
+    deliverables: [
+      'Unisex Salon Hero & Transparent Rate Card Navigation',
+      'Combos & Lookbook Showcase Sections',
+      'Interactive Services Selection Counter & Book Slot Flow',
+      'Dual Hero CTAs (Book a Slot & See Prices)',
+      'Floating WhatsApp Us Quick-Booking Button',
+    ],
+    metrics: [
+      'Transparent Digital Rate Card',
+      'Service Combos & Lookbook',
+      '1-Tap Slot & WhatsApp Booking',
+      'Men & Women Grooming Focus',
+    ],
+    features: [
+      'Direct navigation for Rate Card, Combos, Lookbook, About, and Contact',
+      'Header Services bag counter paired with a prominent "Book Slot" action button',
+      'High-contrast "Book a Slot" and "See Prices" hero CTAs for fast local conversions',
+      'Floating WhatsApp Us button for instant enquiries from Khanjarpur customers',
+    ],
+    heroDimensions: { width: 1024, height: 531 },
+    galleryDimensions: [{ width: 1024, height: 531 }],
+    images: {
+      hero: '/work/heppyz-salon.webp',
+      gallery: ['/work/heppyz-salon.webp'],
+    },
+    demoUrl: 'https://heppyzsaloon.netlify.app/',
+    relatedServiceAnchor: '/services#custom-website-software',
+    clientContext:
+      'Unisex grooming salon in Khanjarpur, Bhagalpur offering haircuts, clean shaves, combos, and transparent pricing for men and women.',
+    workPageOnly: true,
   },
 ];

@@ -33,7 +33,7 @@ export default function ProjectsSection() {
 
         {/* Real Client Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
-          {PROJECTS.map((project) => (
+          {PROJECTS.filter((p) => !p.workPageOnly).map((project) => (
             <div
               key={project.slug}
               className="group rounded-2xl sm:rounded-3xl bg-[#0B3215]/60 border border-white/15 overflow-hidden flex flex-col justify-between hover:border-emerald-400/50 hover:shadow-[0_15px_40px_rgba(0,0,0,0.5)] transition-all duration-300"
